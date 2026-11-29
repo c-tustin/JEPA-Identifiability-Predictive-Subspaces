@@ -1,16 +1,28 @@
 # Merged progress: ICM policy, folding, and repairs
 
-Updated November 27, 2026 from the studies linked in [the index](README.md). Most historical results use previously inspected diagnostic sources, primarily seeds 130–139, rather than a new independent validation cohort. Fold counts from different protocols should be read with their stated grid and support definitions.
+Updated November 28, 2026 from the studies linked in [the index](README.md). Most historical results use previously inspected diagnostic sources, primarily seeds 130–139, rather than a new independent validation cohort. Fold counts from different protocols should be read with their stated grid and support definitions.
 
-## November 27: SIGReg with a 2-d state (started; results pending)
+## November 28: SIGReg with a 2-d state: aliasing returns through near-collapse (completed, pre-registered)
 
-- **Why.** The 1-d-state world cannot test aliasing between state variables. [multistate-sigreg](multistate-sigreg/README.md)
-  adds a lateral offset b to depth d, using the same renderer with 6 coordinates and 5 actions.
-- **Design.** [Protocol](multistate-sigreg/PROTOCOL.md), hash-locked before any fit. Three scripted occupancies, verified:
-  balanced (about 6% of mass below d = 2), skew-d (about 87%), and skew-db (about 85%, plus about 81% at b < −2).
-  D ∈ {1, 2, 3, 4, 8}, ordinary vs weighted SIGReg, 5 seeds: 150 fits. Predictions S1–S6 are fixed in the protocol.
-- **Status.** Running. One smoke-test fit (skew-d, ordinary, D = 2) aliased 28% of native mass. This is not yet a result.
-- **Remaining.** Complete the fits, then report predictions, downstream effects, figures and the write-up.
+- **Design.** [multistate-sigreg](multistate-sigreg/README.md), [protocol](multistate-sigreg/PROTOCOL.md) hash-locked.
+  The world has depth d and lateral offset b (same renderer, 6 coordinates, 5 actions). Scripted occupancies: balanced
+  (7% of mass below d = 2), skew-d (86%) and skew-db (85%, plus 81% toward one side wall). D ∈ {1, 2, 3, 4, 8}, ordinary vs
+  weighted SIGReg, 5 seeds: 150 fits, all completed.
+- **Skew in both state dimensions.** Ordinary SIGReg is aliased in 5/5 seeds at every D up to 8. Effective dimensionality
+  is about 1.0–1.3 at every D: the 2-d state collapses onto a near-line. Weighting removes aliasing from D = 3
+  (effective dimensionality 1.5–2.8) and plans better in 14/15 pairs at D ≥ 3; next-obs is better in 14/15.
+- **Skew in depth only.** A genuine 2-d fold at D = 2 (5/5 seeds, about 27% of data), not prevented by weighting. It is
+  gone by D = 4 (0/5). Weighting gives no consistent planning gain here and is worse at D = 2 (0/5 pairs).
+- **Balanced.** Small residual aliasing at D = 2–3 (median ≤ 2.6% of data) and a smooth sheet.
+- **Predictions.** S1, S2 (narrowly), S4, S5 (22/30) and S6 (ρ = 0.73 between aliasing and next-obs error) held. S3
+  failed: there are 13 aliased fits at D ≥ 4, 10 of them skew-db.
+- **Meaning.** Aliasing is not a 1-d artifact. With a multi-dimensional state, skewed occupancy can make SIGReg drop a
+  state dimension, and embedding width does not rescue it when the skew spans several state dimensions. Where aliasing
+  is present it tracks downstream damage.
+- **Limits.** Scripted policies; 2-d state; clean observations; 5 seeds (seed 3 is an outlier for next-obs); D ≤ 8; the
+  effective-dimension diagnostic is exploratory.
+- **Next.** Higher state dimension and wider embeddings, closer to LeJEPA scale. A label-free occupancy correction, since
+  the weights used here are privileged.
 
 ## November 26: Multi-dimensional SIGReg: no aliasing, but the occupancy cost remains (completed, pre-registered)
 
