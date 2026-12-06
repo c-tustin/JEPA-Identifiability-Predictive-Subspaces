@@ -1,6 +1,16 @@
 # Merged progress: ICM policy, folding, and repairs
 
-Updated November 28, 2026 from the studies linked in [the index](README.md). Most historical results use previously inspected diagnostic sources, primarily seeds 130–139, rather than a new independent validation cohort. Fold counts from different protocols should be read with their stated grid and support definitions.
+Updated December 6, 2026 from the studies linked in [the index](README.md). Most historical results use previously inspected diagnostic sources, primarily seeds 130–139, rather than a new independent validation cohort. Fold counts from different protocols should be read with their stated grid and support definitions.
+
+## December 6: Area-only InfoNCE, SIGReg and VICReg comparison (completed)
+
+Added [a fixed-protocol comparison](scalar-area-comparison/PROTOCOL.md), [trainer](scalar-area-comparison/run.py), [study](scalar-area-comparison/README.md) and [independent audit/report](scalar-area-comparison/report.py). All methods consume only one projected-area observation per endpoint, using the same scalar 1→48→48→1 encoder, tanh(4A) input transform, initial weights per source, 256 endpoint objects and 4,000-update Adam schedule. InfoNCE retains the specified own-area/code pairing and scalar critic; SIGReg uses .9 temporal alignment + .1 ordinary SIGReg, and scalar VICReg uses 25 alignment + 25 variance with no off-diagonal covariance term. This compares complete recipes, not identical compute or a regularizer-only causal intervention.
+
+Completed 45 new fits on reused sources 130–144: infonce: 0/15 final folds (0 material), 0 collapsed; sigreg: 15/15 final folds (15 material), 0 collapsed; vicreg: 0/15 final folds (0 material), 0 collapsed. All 15 InfoNCE encoders and critics reproduce the earlier scalar-area checkpoints bit-for-bit. [Results](scalar-area-comparison/output/RESULTS.md), [all distance representations](scalar-area-comparison/output/distance_comparison.png), [seed 131 in original code units](scalar-area-comparison/output/seed131_original_units.png), and [sampled training folds](scalar-area-comparison/output/fold_history.png).
+
+Objective/gradient checks passed. All 45 final curves and physical-distance derivatives were independently recomputed from reloaded weights through analytic A0/d² geometry on 20,001 float64 points, checked against finite differences and saved outputs; source/plan/initialization matches were verified. [Audit and checkpoint hashes](scalar-area-comparison/output/verification.json). Derivative sign changes, material backward variation, collapse and transient sampled folds are distinguished. Sampling every 100 updates includes initialization and can miss transient events.
+
+These are the original frozen coordinate-trained actor sources, not new scalar-observation actors or a fresh validation cohort. No downstream decoder, tuning sweep or interval-wide injectivity certificate is added. Checkpoints remain local derived artifacts; the portable exporter includes code, summaries, audits and figures plus checkpoint hashes and reproduction commands.
 
 ## November 28: SIGReg with a 2-d state: aliasing returns through near-collapse (completed, pre-registered)
 
