@@ -1,4 +1,4 @@
-# Why the code folds: one framework
+# Why the code folds: evidence and working explanations
 
 Written November 22, 2026; updated the same day with the kernel test, the force landscape and the phase map. This organizes every fold experiment in this study around one mechanism. Each claim
 below is labelled by its evidence:
@@ -6,7 +6,7 @@ below is labelled by its evidence:
 - **falsified**: pre-registered and failed;
 - **observed**: measured, but not pre-registered.
 
-None of this is an analytic guarantee.
+Updated December 6, 2026 with [170 new audited fits](DECEMBER_6_RESULTS.md), including a causal near-mass crossover, [layer-freezing results](output/block-response/RESULTS.md) and an [exact force/projection check](block_force_identity.py). None of this is an analytic guarantee or an exact predictor for new occupancy laws. Earlier mechanistic hypotheses below are retained with their failed causal tests.
 
 ![framework](output/framework.png)
 
@@ -14,21 +14,21 @@ None of this is an analytic guarantee.
 
 ## The one-sentence version
 
-A fold happens when three things hold:
+The experiments connect three ingredients in the large SIGReg folds studied here:
 - an objective forces the code histogram toward a fixed shape;
 - the histogram starts out lopsided;
 - the encoder's parametrization lets that pressure turn into a bend of the code curve. With an identical starting
   histogram, changing only what the encoder can move changed the outcome.
 
-The pressure needs only four numbers. SIGReg's force can be cut down to "move the spike and the tail as blocks, and
+At each update the retained code gradient needs four coefficients. SIGReg's force can be cut down to "move the spike and the tail as blocks, and
 adjust each block's spread", and the fold still forms in 12 of 12 cases, with the same size. Position alone or spread
 alone does not fold.
 
 **Revised twice after causal tests below.**
 - "The spike can't stretch, so bending wins the race": falsified.
-- "SIGReg pulls the tail's far end harder than its middle": falsified.
+- "A residual force beyond group shift and rescale is needed": falsified. Rescale still gives different codes different forces; the earlier claim that all differential pull was removed was too strong.
 
-How the encoder turns the block-level pressure into a bend is still open.
+Layer freezing now localizes some of the response: readout-only training gives a large fold in 1/6 cells; hidden-only and second-hidden-layer-only each give 5/6. Either hidden layer can be frozen individually and all 6/6 cells still fold. There is no single indispensable layer among those tested. Near mass now demonstrably changes which pressure pathway is needed: far-shift removal prevents all four high-mass folds but none of four low-mass folds with conditional profiles fixed. The residual mechanism sustaining the low-mass branch remains open.
 
 Training ends in one of three states:
 - **stretched**: monotone and symmetric;
@@ -41,7 +41,7 @@ Which state wins is set jointly by the near mass and by how strongly the encoder
 
 ## The three ingredients
 
-### 1. A force: the objective must target a fixed shape for the code histogram
+### 1. A force: SIGReg targets a fixed shape for the code histogram
 
 SIGReg asks that the histogram of codes across states look like N(0, 1). The code is a scalar function f(d) of
 distance, so the histogram is just the occupancy P pushed through f.
@@ -55,21 +55,24 @@ distance, so the histogram is just the occupancy P pushed through f.
 
 **Tested.** Adding only a skewness penalty to InfoNCE makes it fold under the same occupancies.
 
-InfoNCE scores codes through a learned critic, which absorbs any monotone reparametrization of the code. A lopsided
-histogram therefore costs InfoNCE nothing, and nothing pulls on the tail. This is the whole answer to why InfoNCE does
-not fold: no shape target means no force.
+Raw/code InfoNCE has no explicit Gaussian marginal target. With an unrestricted critic, an invertible code transformation could be absorbed by the critic; our finite neural critic and finite training budget do not establish that invariance. The absence of a Gaussianization force is a supported distinction, not a no-fold theorem. The same qualification applies to the tested temporal InfoNCE objective, which uses a different scorer.
+
+There is direct gradient evidence too: [raw/code](output/interaction/RESULTS.md) and [temporal](output/temporal-interaction/RESULTS.md) InfoNCE at weight 100 prevent all six tested SIGReg folds each. Detaching the encoder restores all six folds and reproduces the zero-weight encoder parameters and Adam states exactly. Lower weights can still fold. This tests prevention from initialization, not repair of an already folded encoder. The variance control elsewhere has small turns and some material folds; the table above refers to the particular large-junction-fold comparisons, not universal fold freedom.
 
 ### 2. What the force pushes on: a heavy cluster next to a tail
 
 Through the initial encoder, the near-wall states (d < 2) become a spike and the far states a tail (panel a). This
 histogram is skewed.
 
-**Exact form of the force.** SIGReg1D is N·MMD² with kernel ≈ √(2π)·exp(−u²/2). The gradient on a code at u is therefore
-proportional to the slope of the excess landscape
+**Exact finite-frequency force.** Write C_j = mean cos(t_j y), S_j = mean sin(t_j y), and g_j = exp(−t_j²/2). The implemented loss is N times MMD² with the finite-frequency kernel k(u,v) = Σ_j w_j cos(t_j(u−v)). For a batch of N codes, its gradient on code u is exactly twice the derivative of
+
+  E_finite(u) = Σ_j w_j [(C_j−g_j) cos(t_j u) + S_j sin(t_j u)].
+
+[block_force_identity.py](block_force_identity.py) checks this and the group projection below to maximum error 4.45e−16 in three test laws ([audit](output/block-force-identity.json)). The finite-frequency kernel approximates a Gaussian kernel. Its continuous Gaussian-kernel approximation gives the excess landscape
 
   E(u) = (code histogram blurred by a unit Gaussian)(u) − (N(0, 2) density)(u),
 
-and each code slides downhill on E. [force_landscape.py](force_landscape.py) checks this against the exact SIGReg1D
+and codes would slide downhill on E in code space. [force_landscape.py](force_landscape.py) compares this approximation against the exact SIGReg1D
 gradient: correlation ≥ 0.999 on skew-normal laws and on the three native initial code laws, with zero-crossings
 matching to 0.01.
 
@@ -96,7 +99,7 @@ For the baseline encoder, the near mass m sets where the tail sits, giving three
 | tail out of reach | ≳ 0.92 | The light tail starts beyond the band and is pushed out (ejection). SIGReg instead fits the spike alone, by inflating the code scale (raw sd ≈ 3). Monotone. |
 
 **Tested.**
-- Asymmetry is necessary: removing it at fixed near mass stopped the fold.
+- Removing asymmetry at fixed near mass stopped the fold in the tested interventions. This does not establish a universal necessary condition; the earlier corpus includes low-skewness exceptions.
 - Ejection: traced exactly at m = 0.9375.
 
 **Falsified.**
@@ -109,7 +112,7 @@ For the baseline encoder, the near mass m sets where the tail sits, giving three
 > spike could stretch. The measurements here stand; the interpretation is revised below.
 
 A skewed histogram can be made Gaussian in two ways:
-- **Stretch the heavy region.** The monotone quantile map Φ⁻¹(F_P(d)) always exists and never folds.
+- **Stretch the heavy region.** For an ideal continuous law with a strictly increasing CDF, the quantile map Φ⁻¹(F_P(d)) is monotone. A deterministic mapping of empirical atoms cannot exactly produce a continuous Gaussian law.
 - **Bend the tail** back over the heavy region, which folds the code.
 
 Gradient descent takes whichever the encoder can express quickly. That is set by its tangent kernel: how far moving one
@@ -232,23 +235,25 @@ mean; "shift" and "scale" keep only one of those two parts.
 What this establishes:
 - **The detailed shape of SIGReg's force is not needed.** With only block shift and rescale for each group, the fold
   forms at every mass and initialization, with backward fraction 0.33–0.37, the same as unmodified SIGReg.
-- **Differential pull within the tail is not needed** (tail rigid still folds).
-- **Both parts are needed together.** Moving the blocks alone leaves the code skewed and monotone (skewness 1.4–2.5).
+- **A force residual beyond affine dependence on tail code is not needed** (tail rigid still folds). For group codes y_i and original code gradients g_i, the retained gradient is mean(g) + (y_i−mean(y))·Σ(g·(y−mean(y)))/Σ(y−mean(y))². The rescale term still supplies code-dependent differential pull. The exact projection and orthogonality identities are checked in [the force audit](output/block-force-identity.json).
+- **Neither of the two tested parts alone reproduced the fold.** Moving the blocks alone leaves the code skewed and monotone (skewness 1.4–2.5).
   Rescaling alone inflates the code.
 
 ## How sure each claim is
 
 | Claim | Status |
 | --- | --- |
-| SIGReg's force is the slope of the blurred histogram minus N(0, 2) | exact identity, checked numerically |
-| Without a target shape (InfoNCE), no fold; adding one makes InfoNCE fold | pre-registered, held |
+| SIGReg's force is the slope of a finite-frequency excess landscape | exact identity; Gaussian-density version is an approximation |
+| Adding a skewness target makes the tested InfoNCE fits fold | pre-registered, held; plain InfoNCE is not guaranteed fold-free |
 | The encoder's parametrization causally changes the outcome from an identical start | pre-registered, held at m = 0.875 (4/4 initializations) |
-| Asymmetry of the starting histogram is necessary (baseline encoder) | pre-registered, held |
+| Removing asymmetry at fixed mass prevents the tested folds | pre-registered, held; not a universal necessity theorem |
 | "The spike can't stretch, so the tail bends" (race) | **falsified** at m = 0.625 and 0.75 |
-| The fold needs differential pull along the tail | **falsified** (tail rigid still folds) |
+| The fold needs a gradient residual beyond affine tail shift/rescale | **falsified** (tail rigid still folds); affine differential pull remains |
 | Block-level SIGReg (shift and rescale of spike and tail) is enough to fold | pre-registered, held (12/12) |
 | Block shift alone, or block rescale alone, is enough | shift-only **falsified** (0/8); scale-only did not fold, as predicted |
-| How the encoder converts block-level pressure into a bend | **open** |
+| A single hidden layer is indispensable | **not supported**: freezing either one retains 6/6 large folds |
+| Readout-only reliably reproduces the large fold | **falsified**, 1/6; hidden-only and second-layer-only give 5/6 each |
+| How the coupled pressures select a folded trajectory | **open** |
 | Phase map and its wedge shape | exploratory; one initialization per cell outside the 0.75 and 0.875 rows |
 | All of the above | one MLP architecture, one data source, 4,000 updates, fold threshold 0.1 |
 
@@ -260,16 +265,13 @@ What this establishes:
 | Skewness is necessary but not sufficient. | Skewness creates the force (2); whether the tail bends depends on the tail being spread and on the kernel (3). |
 | The fold disappears above m ≈ 0.92. | In the baseline encoder, the tail starts past its crest on the landscape and the run ends inflated (2). Stronger squashing (`tanh(6x)`) folds even there (3). |
 | The same law folds at one initialization and not another. | Laws on the phase boundary for the baseline encoder. Away from the boundary, initializations agree (kernel test). |
-| InfoNCE never folds. | No shape target, so no force (1). |
-| The InfoNCE gradient can repair SIGReg folds. | Interpretation, not tested: it adds an order-preserving force without a shape force (1). |
+| The tested plain InfoNCE fits did not fold. | No explicit Gaussian marginal target; collisions also impair discrimination. This is empirical, not a guarantee. |
+| The InfoNCE gradient prevents the tested SIGReg folds at sufficient weight. | Attached/detached experiments: 6/6 prevented for each variant at weight 100; detaching restores bit-exact baseline encoders. Late repair was not tested here. |
 
 ## What is still open
 
-0. **How the encoder converts block-level pressure into a bend.** Measure the encoder's response to the four block
-   forces over training (which parameters carry the bend, and where along the tail it starts). Then test that response
-   causally by freezing the responsible parameters from an identical start.
-1. **Why the threshold curve has its shape.** A reduced model should reproduce the U-shaped fold threshold in (k, m):
-   the spike's stretch speed against the tail's bend speed, with the landscape's band.
+0. **How the encoder converts block-level pressure into a bend.** [Layer-freezing tests](output/block-response/RESULTS.md) are complete. The [64-fit four-pressure factorial](output/pressure-factorial/RESULTS.md) is audited. Near shift + far shift + far rescale folds in 4/4, while near rescale + far shift folds in 0/4, falsifying the proposed pair. Removing far shift from the four-component gradient gives 0/4 folds. The [native unprojected-gradient test](output/native-force/RESULTS.md) is audited and falsifies universal far-shift necessity; see the December 6 native-source section below.
+1. **Why the threshold curve has its shape.** A reduced model should reproduce the U-shaped fold threshold in (k, m) and the new mass-dependent pressure pathway. It must not assume the falsified stretch-versus-bend race.
 2. **Is the inflated state stable?** It can be escaped (under `x` at m = 0.875 it was), so longer runs would show
    whether the inflated cells eventually stretch or fold.
 3. **Other architectures.** Wider or deeper encoders, and encoders without input squashing but with other
@@ -292,3 +294,31 @@ What this establishes:
 - [stretch.py](stretch.py), [STRETCH_PROTOCOL.md](STRETCH_PROTOCOL.md) and [stretch_race.py](stretch_race.py): causal stretch test; `output/stretch/`.
 - [framework_figure.py](framework_figure.py): both figures above (`python3 framework_figure.py phase` also draws the map).
 - Earlier skewness and cluster tests: [output/skew/RESULTS.md](output/skew/RESULTS.md).
+
+## December 6: four-pressure factorial and the scale caveat
+
+[Protocol](PRESSURE_FACTORIAL_PROTOCOL.md), [all 64 results](output/pressure-factorial/RESULTS.md), [audit](output/pressure-factorial/verification.json), [figure](output/pressure-factorial/factorial.png). All twelve prior-control replays are bit-exact.
+
+Bit order is near shift, near rescale, far shift, far rescale. Mask 1011 folds in 4/4; 0110 in 0/4; 1101 in 0/4; 1110 in 2/4; full 1111 in 4/4. Thus the near-rescale-plus-far-shift sufficiency prediction and the necessity of near rescale both failed. Necessity of far shift *within the full four-component projection and these four cells* held. The native-source transfer test below falsifies extending far-shift necessity to ordinary SIGReg.
+
+The alignment-only mask 0000 has relative backward fraction >0.1 in all four cells, but grid code SD is only 2.97e-5–3.54e-5. The far-only mask 0011 also has some large relative reversals at SD 0.0095–0.0172. All registered geometric outcomes remain counted. In this fixed-unit Gaussian-target setting, absolute scale distinguishes these near-collapsed curves from the ordinary SIGReg branch; this does not justify a universal scale threshold for InfoNCE, whose code scale has a different interpretation. A shape target is therefore not a general necessity theorem for a geometric turn.
+
+A retained code-gradient component is not a constraint on actual group motion: shared network parameters and Adam can turn it into a different function-space response. Conversely, removing far shift at the code-gradient level does not hold the far group's mean fixed.
+
+## December 6: native sources falsify a universal four-pressure explanation
+
+[Primary 40-cell protocol](NATIVE_FORCE_PROTOCOL.md), [results](output/native-force/RESULTS.md), [audit](output/native-force/verification.json). Each ablation subtracts only one affine group-gradient component from ordinary SIGReg, preserving the entire residual. The source-9109 baseline replays its existing checkpoint bit for bit.
+
+| Original-gradient arm | Relative junction folds / 8 |
+| --- | ---: |
+| Ordinary SIGReg | 8 |
+| Remove near shift | 1 |
+| Remove near rescale | 7 |
+| Remove far shift | 4 |
+| Remove far rescale | 7 |
+
+The prediction that far shift is necessary failed: removing it prevents both source-131 and both source-139 folds, but both source-136 and both source-9109 fits still fold. Removing near shift prevents most, with a source-131/initialization-131 counterexample retained. Removing either rescale component alone still leaves material folds in all eight cases. No tested individual component is universally necessary across these trajectories.
+
+An independently locked [eight-cell replication](NATIVE_CONFIRM_PROTOCOL.md), [results](output/native-force-confirm/RESULTS.md), [audit](output/native-force-confirm/verification.json), covers the remaining original folded sources 132 and 133: ordinary SIGReg folds 4/4, no-far-shift 0/4. Across the five original folded sources, removing far shift prevents 8/10 folds (131,132,133,139), with source 136 unchanged at both initializations. The near-collapsed alignment-only control does not explain these counterexamples: native code SD remains about order one where those SIGReg fits still fold.
+
+The two resistant sources have lower native near mass. The separately locked [16-cell mass crossover](output/force-mass/RESULTS.md) is complete and independently audited. With source-131 and source-136 conditional profiles held fixed, ordinary SIGReg folds 4/4 at each near mass. Removing far shift retains 4/4 folds at 62.5% near mass but removes all turns in 4/4 at 87.5%. All three predeclared predictions held. Thus near mass causally switches this pressure dependence within either profile. The high-mass monotone solutions inflate the target-law code SD to 3.20–4.28; this is an alternative branch, not a clean repair or a universal threshold. [Complete December 6 results](DECEMBER_6_RESULTS.md).

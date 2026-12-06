@@ -1,0 +1,7 @@
+# Complete the original five-source far-shift test
+
+Fixed December 6, 2026 before these eight fits. The 40-cell native-force experiment covers original folded sources 131,136,139 and the previously inspected new-source exception 9109. Partial outcomes for source 131 favor far-shift removal. This separate replication covers the remaining original folded sources 132 and 133, without changing the first experiment's scope or predictions.
+
+Two sources × initializations 131,133 × ordinary SIGReg versus no-far-shift = eight fits. Use native_force.py unchanged, with this wrapper's output directory and prediction lock. All other settings, native empirical laws, source-131 alignment, uniform endpoint plan 8900131 and 4,000 updates are unchanged. Every force residual beyond the removed far-mean code gradient is retained. Starts and forward loss values match between arms.
+
+Predict at least 3/4 baseline relative junction folds (>0.1 backward fraction), and at most 1/4 after far-shift removal. Report all turns, >0.001 material folds, >0.1 relative junction folds and native code standard deviation; do not change the endpoint in response to collapse or inflation. Independent checkpoint reload, source/plan/initialization/protocol/wrapper/helper verification required. Existing sources and a mechanism chosen using prior results: this is a prospective intervention replication, not a held-out distribution predictor or an injectivity proof.

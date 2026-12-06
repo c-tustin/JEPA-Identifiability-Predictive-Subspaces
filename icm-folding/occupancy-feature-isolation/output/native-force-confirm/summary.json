@@ -1,0 +1,145 @@
+{
+  "completed": 8,
+  "groups": [
+    {
+      "arm": "original",
+      "cases": 4,
+      "any_turn": 4,
+      "material": 4,
+      "junction": 4,
+      "native_sd_range": [
+        1.2002280571135862,
+        1.5639145134637067
+      ]
+    },
+    {
+      "arm": "no_far_shift",
+      "cases": 4,
+      "any_turn": 0,
+      "material": 0,
+      "junction": 0,
+      "native_sd_range": [
+        4.221497251918359,
+        5.0733891681672985
+      ]
+    }
+  ],
+  "predictions_held": {
+    "original": true,
+    "no_far_shift": true
+  },
+  "rows": [
+    {
+      "source": 132,
+      "arm": "original",
+      "init": 131,
+      "roots": [
+        2.4061087473487914
+      ],
+      "folded": true,
+      "material_fold": true,
+      "backward_fraction": 0.29793858143394336,
+      "std": 3.456263361974882,
+      "affine_r2": 0.6607305499333491,
+      "junction_fold": true,
+      "native_sd": 1.3418969092482995
+    },
+    {
+      "source": 132,
+      "arm": "original",
+      "init": 133,
+      "roots": [
+        2.303538762406388
+      ],
+      "folded": true,
+      "material_fold": true,
+      "backward_fraction": 0.32388771025489727,
+      "std": 2.8709300534178315,
+      "affine_r2": 0.6682413617690025,
+      "junction_fold": true,
+      "native_sd": 1.2002280571135862
+    },
+    {
+      "source": 132,
+      "arm": "no_far_shift",
+      "init": 131,
+      "roots": [],
+      "folded": false,
+      "material_fold": false,
+      "backward_fraction": 0.0,
+      "std": 5.434660808781517,
+      "affine_r2": 0.9458541847446345,
+      "junction_fold": false,
+      "native_sd": 4.221497251918359
+    },
+    {
+      "source": 132,
+      "arm": "no_far_shift",
+      "init": 133,
+      "roots": [],
+      "folded": false,
+      "material_fold": false,
+      "backward_fraction": 0.0,
+      "std": 5.708984739233431,
+      "affine_r2": 0.9341689901325742,
+      "junction_fold": false,
+      "native_sd": 4.47338171543631
+    },
+    {
+      "source": 133,
+      "arm": "original",
+      "init": 131,
+      "roots": [
+        2.6430285147582606
+      ],
+      "folded": true,
+      "material_fold": true,
+      "backward_fraction": 0.34690150461731367,
+      "std": 3.8364864669528167,
+      "affine_r2": 0.5110287337062567,
+      "junction_fold": true,
+      "native_sd": 1.5639145134637067
+    },
+    {
+      "source": 133,
+      "arm": "original",
+      "init": 133,
+      "roots": [
+        2.5430606957660413
+      ],
+      "folded": true,
+      "material_fold": true,
+      "backward_fraction": 0.3535289611242403,
+      "std": 3.4540646305792198,
+      "affine_r2": 0.5385115803204734,
+      "junction_fold": true,
+      "native_sd": 1.436126418070089
+    },
+    {
+      "source": 133,
+      "arm": "no_far_shift",
+      "init": 131,
+      "roots": [],
+      "folded": false,
+      "material_fold": false,
+      "backward_fraction": 0.0,
+      "std": 5.836616332374876,
+      "affine_r2": 0.9269091214932589,
+      "junction_fold": false,
+      "native_sd": 4.7146355377093325
+    },
+    {
+      "source": 133,
+      "arm": "no_far_shift",
+      "init": 133,
+      "roots": [],
+      "folded": false,
+      "material_fold": false,
+      "backward_fraction": 0.0,
+      "std": 6.262998553307255,
+      "affine_r2": 0.9166348987554409,
+      "junction_fold": false,
+      "native_sd": 5.0733891681672985
+    }
+  ]
+}
