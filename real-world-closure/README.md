@@ -140,3 +140,7 @@ vary horizon and capacity on validation only, and replicate on an independent
 dataset. Keep a synthetic intervention calibration alongside observational tests.
 The supplied synthetic unit check verifies an off-diagonal predictive link; it is
 a numerical calibration, not a neural reproduction of the paper.
+
+## Nonlinear forecast follow-up — December 6, 2026
+
+The [completed nonlinear-reader and matched-supervision study](nonlinear-readouts/FINDINGS.md) compares all 18 frozen pilot encoders with ridge/MLP readers, random encoders, matched supervised bottlenecks and a full-input MLP. The [protocol](nonlinear-readouts/PROTOCOL.md), [full results](nonlinear-readouts/output-full/RESULTS.md), selected checkpoints and replay audit are versioned with the study. This is exploratory reuse of 2014, not a fresh confirmatory test.

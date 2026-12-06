@@ -106,3 +106,7 @@ certify exact Gaussian marginals or the fixed entropy constraint.
 Local artifacts: `output-pilot/metrics.json`, `diagnostics.json`, `comparison.png`,
 18 `.pt` checkpoints and the exact original training-source snapshots. The first pilot is explicitly versioned on main, including its checkpoints and
 original training-source snapshots. New runs are ignored by default. Data provenance and licensing: [NOTICE.md](NOTICE.md).
+
+## Nonlinear forecast follow-up — December 6, 2026
+
+The [completed nonlinear-reader and matched-supervision study](nonlinear-readouts/FINDINGS.md) compares all 18 frozen pilot encoders with ridge/MLP readers, random encoders, matched supervised bottlenecks and a full-input MLP. The [protocol](nonlinear-readouts/PROTOCOL.md), [full results](nonlinear-readouts/output-full/RESULTS.md), selected checkpoints and replay audit are versioned with the study. This is exploratory reuse of 2014, not a fresh confirmatory test.

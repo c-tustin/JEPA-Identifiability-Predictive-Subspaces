@@ -1,0 +1,93 @@
+{
+  "config": {
+    "steps": 1500,
+    "interval": 250,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "batch": 256,
+    "rates": [
+      0.001,
+      0.0003
+    ],
+    "decays": [
+      0.0,
+      0.01
+    ],
+    "threads": 2,
+    "pilot": "/Users/canelatustin/Documents/ChatGPT/kempner/predictive-closure-workspace/real-world-closure/output-pilot"
+  },
+  "data": {
+    "horizon_hours": 6,
+    "features": [
+      "log_pm25",
+      "dewpoint",
+      "temperature",
+      "pressure",
+      "log_cum_wind",
+      "log_snow",
+      "log_rain",
+      "wind_NE",
+      "wind_NW",
+      "wind_SE",
+      "wind_cv"
+    ],
+    "train_mean": [
+      4.164040604522309,
+      1.7804898026046359,
+      11.944139569170284,
+      1016.6046154476206,
+      2.2658869696394746,
+      0.018752158597295374,
+      0.06744723934428394,
+      0.11122942091899418,
+      0.34269800966500125,
+      0.34245228929478255,
+      0.20362028012122205
+    ],
+    "train_scale": [
+      0.9962334726071664,
+      14.552363818566164,
+      12.38402139231756,
+      10.405933961053707,
+      1.3696917365917547,
+      0.19635969745207396,
+      0.3478139733298476,
+      0.3144160251022035,
+      0.474611508327261,
+      0.4745299978415787,
+      0.40268978338745876
+    ],
+    "rows": 43824,
+    "complete_rows": 41757,
+    "pairs": {
+      "train": 24049,
+      "val": 8612,
+      "test": 8582
+    },
+    "csv_sha256": "4127f868775e31b3956522adc0ec75af8937dde6a3896e8beed3a376c6d27f1c",
+    "url": "https://archive.ics.uci.edu/static/public/381/beijing+pm2+5+data.zip",
+    "split": "2010\u20132012 train; 2013 validation; 2014 test",
+    "missing": "Drop pairs with missing endpoints; preserve calendar offsets; no imputation"
+  },
+  "exploratory": true,
+  "pilot_metrics_sha256": "e24f24471851fc6c4220f7b458c0cdb4b3ed0c2c083f2340e0c5f7cf79659c87",
+  "protocol_sha256": "46f0e51991b221fa7e4c20916b4b87ad22608ea6c4333df1d930be3e6f7923e5",
+  "source_sha256": {
+    "test_readouts.py": "83ef4b3f499565f87f8af74be8c6941446fe1905024df21d82a831db3abe61cc",
+    "audit_readouts.py": "912452917e3c50d29c30eac10685f3bd5baa328416b45099f560255c30b6798b",
+    "run_readouts.py": "69e848f343614e00b57c9600af0aa4fa8dd214fcf74f37d6ce12f9336bfc4d47",
+    "PROTOCOL.md": "46f0e51991b221fa7e4c20916b4b87ad22608ea6c4333df1d930be3e6f7923e5",
+    "data.py": "6628efc6b20b09ad6774c2300188d4ee2d32c0e09a9cb285f07cae77f9ccced2",
+    "models.py": "0ef08ffbf67a6860659a130c47f087ef5677a8778dd92b2dc924c7e5e6080f96",
+    "run.py": "fd2d5a6834f777d25b1c2835276e5df0aef182c3f2735e004d8fcd87431879c6"
+  },
+  "runtime": {
+    "python": "3.12.3",
+    "torch": "2.2.2",
+    "numpy": "1.26.4",
+    "platform": "macOS-15.4.1-x86_64-i386-64bit"
+  }
+}
