@@ -44,3 +44,7 @@ This snapshot is evidence and reproducible research code. Weighted moments' stan
 ## December 6: Area-only comparison of three objectives
 
 Added the matched scalar-area InfoNCE, SIGReg and VICReg comparison, code, fixed protocol, summaries, independent checkpoint audits and figures. All 45 derived checkpoints stay local; their hashes and regeneration commands are included. The 15 InfoNCE runs reproduce the previous scalar-area checkpoints exactly. No actor retraining or analytic no-fold guarantee is claimed.
+
+## December 6: Three area-only SIGReg interventions
+
+Added 60 new baseline/input-map/regularizer-measure/alignment fits, a fixed protocol, trainer and independent audits, numeric summaries and figures. Checkpoints remain local derived caches and their SHA256s are published. All baseline replays match the earlier area-only SIGReg encoders. Final folds and transient sampled folds are reported separately; no interval-wide no-fold guarantee is claimed.
