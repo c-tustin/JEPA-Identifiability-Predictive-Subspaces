@@ -1,0 +1,243 @@
+{
+  "date": "2026-12-08",
+  "scope": "Only empirical studies in which alignment and SIGReg receive exactly the same endpoint observations are retained. Independent minibatches from the same dataset do not qualify. Alternative-objective runs with no SIGReg are retained as comparisons. Weighting shared observations is allowed and disclosed. Extra-observation global mining is excluded conservatively. Mathematical statements and proposed work are labelled separately.",
+  "retained_sources": [
+    {
+      "id": "S1",
+      "title": "Shared-batch objectives and local coefficient-1 tests",
+      "path": "icm-folding/mlp-gradient-study/output/RESULTS.md",
+      "sha256": "b7e79a2e97c441242e4ad4d63c83a9a3763bc1d6994693dd92bd313449143578",
+      "scope": "Empirical; all baseline and local-gradient rows."
+    },
+    {
+      "id": "S2",
+      "title": "Local-gradient strength control",
+      "path": "icm-folding/mlp-gradient-study/output/STRENGTH.md",
+      "sha256": "00fbcecdd70fcd787efcd6be6fe1c192451b9793ce4b0717c923f82c4961c4aa",
+      "scope": "Empirical; baseline, Local 1 and Local 100 only; global row excluded."
+    },
+    {
+      "id": "S3",
+      "title": "Five newly collected follow-up sources",
+      "path": "icm-folding/mlp-gradient-study/output/FRESH.md",
+      "sha256": "d16b6c8768bb8ea57d8ff6754bdf4f74a1ea8107e471b6c1e0a4164496056485",
+      "scope": "Empirical; four objective rows only; global-mining row excluded."
+    },
+    {
+      "id": "S4",
+      "title": "Raw observation / own-code InfoNCE results",
+      "path": "icm-folding/raw-embedding-infonce/output/RESULTS.md",
+      "sha256": "2e065404fc3994acf8ddeef1d7000ce293007764a54966a02c4469ca13e9760d",
+      "scope": "Empirical; own-code method and its shared-batch objective comparators."
+    },
+    {
+      "id": "S4a",
+      "title": "Own-code InfoNCE convergence and scorer diagnostics",
+      "path": "icm-folding/raw-embedding-infonce/output/convergence/RESULTS.md",
+      "sha256": "c6137352c9b5d039d8af7ff942387157350126b00e0e5a858b89641255a11f8d",
+      "scope": "Deterministic replay and diagnostic; not an additional source cohort."
+    },
+    {
+      "id": "S5",
+      "title": "Scalar projected-area InfoNCE results",
+      "path": "icm-folding/scalar-area-infonce/output/RESULTS.md",
+      "sha256": "2e0413ccf4b525a44e80d554549d9cd64516efd13dd7871b8a1c9e93d73e6842",
+      "scope": "Empirical; single loss, scalar observations."
+    },
+    {
+      "id": "S6",
+      "title": "Area-only three-objective comparison",
+      "path": "icm-folding/scalar-area-comparison/output/RESULTS.md",
+      "sha256": "9ba704636470b6ba8e2fa3c99fedf7d9c49a9d7b1841c2d0cc6d2aa3c8d0f192",
+      "scope": "Empirical; 45 fits, including 15 exact InfoNCE replays."
+    },
+    {
+      "id": "S7",
+      "title": "Three one-at-a-time area-only SIGReg interventions",
+      "path": "icm-folding/scalar-area-comparison/output/ablations/RESULTS.md",
+      "sha256": "e4c25460cb4c857ec439c78f23ecb4b98c7a5792626e57ac30bf134760adbd39",
+      "scope": "Empirical; 60 fits, including 15 exact baseline replays."
+    },
+    {
+      "id": "S8",
+      "title": "Shared-input multimodal OU results",
+      "path": "icm-folding/shared-occupancy-ou/output/RESULTS.md",
+      "sha256": "cce240486faf7e2c543c57bd8a839f9bde8db602ebf4ef339753cc56e163d446",
+      "scope": "Empirical; whole paired trajectory input shared by both losses."
+    },
+    {
+      "id": "S9",
+      "title": "ICM-marginal-matched OU results",
+      "path": "icm-folding/icm-matched-ou/output/RESULTS.md",
+      "sha256": "3a7b17f8f2dc91bf0977c1828e809f7da19349e2c06922fe4325f4558f7c0f4f",
+      "scope": "Empirical; all three arms have shared observation tensors."
+    },
+    {
+      "id": "S10",
+      "title": "Shared stay-pair allocation experiment",
+      "path": "icm-folding/occupancy-causal-dwell/output/RESULTS.md",
+      "sha256": "783b00f405c8e70ab96adcdfbdf0b87d765fcdd0b9dac06bf1abcf2c5906bd6f",
+      "scope": "Empirical; identical observations in both losses, including stays."
+    },
+    {
+      "id": "S11",
+      "title": "Conditional monotonicity proof and scope",
+      "path": "icm-folding/no-fold-proof/README.md",
+      "sha256": "6eebe8582ec474fc381ff86e56c9af63f405265088a944d23d7628646c27a2fd",
+      "scope": "Analytic material only; empirical fits excluded."
+    },
+    {
+      "id": "S12",
+      "title": "Fold-development mathematical framework",
+      "path": "icm-folding/fold-development/README.md",
+      "sha256": "e3a54abae8a4c6894e36afc2de504d64ead8218b76ca1eca752dadf50702aaf6",
+      "scope": "Analytic definitions and sufficient conditions only; empirical examples excluded."
+    },
+    {
+      "id": "S13",
+      "title": "Unfinished observation-only move-metric weighting protocol",
+      "path": "icm-folding/label-free-fix/PROTOCOL.md",
+      "sha256": "a3595db6a71247d2907a40e547b805e305e3ca799351518a32395c596d3f2faf",
+      "scope": "Local protocol only. No completed outcome tables found; not empirical success."
+    }
+  ],
+  "excluded_empirical_families": [
+    {
+      "path": "icm-folding/ema-study/PROTOCOL.md",
+      "sha256": "0d7a739c63b0bac455b32ffe4313cacdf18696b0afc91d8488cc60304e745a0c",
+      "reason": "Separate regularizer endpoint minibatches, including the underlying models used for averaging."
+    },
+    {
+      "path": "icm-folding/weighted-moments-validation/PROTOCOL.md",
+      "sha256": "0dd43cfcd0d333b62c14a3a7f4d0c2dd78fe3c67a56f83be82f0e20f79d213cd",
+      "reason": "Alignment and SIGReg use independently indexed minibatches."
+    },
+    {
+      "path": "icm-folding/inverse-occupancy-lr/README.md",
+      "sha256": "199efebd145193f3aad21bda3d31ad4ebd19fd16adc88923511aac91229c4052",
+      "reason": "Legacy regularizer-input plans are separate from alignment."
+    },
+    {
+      "path": "explanations/occupancy-folding/README.md",
+      "sha256": "a23f7c239f1b65cbf8cfcedd2f8651d88d13c7b121b3464137aca2b80e6f1018",
+      "reason": "Legacy native separate-minibatch training and changed SIGReg-only occupancy arms."
+    },
+    {
+      "path": "explanations/occupancy-folding/gradient-followup/PROTOCOL.md",
+      "sha256": "c2292138ba48e541c119da059989cdf3c188f41b0f69ee2fed5a31e6252d5aad",
+      "reason": "Separate regularizer batches and additional order-probe exposure; empirical repair results excluded."
+    },
+    {
+      "path": "explanations/occupancy-folding/matched-concentration/PROTOCOL.md",
+      "sha256": "c980b29e5315d14d8e03719b124ae8854f5dfefb0784f736f89c2cc11829c995",
+      "reason": "Regularizer-only distribution intervention with alignment held on other observations."
+    },
+    {
+      "path": "explanations/occupancy-folding/hypothesis-guarantee/PROTOCOL.md",
+      "sha256": "689c4cde7bcfcb5fae1cf7c456804c5c4489d347c1ceb233f51f1d353870de79",
+      "reason": "Empirical spline and concentration fits fail exact-observation criterion; mathematical construction retained separately."
+    },
+    {
+      "path": "icm-folding/initialization-crossing/PROTOCOL.md",
+      "sha256": "2c93e7c22d2bc415e95e48e99446a5e5a9839291ddf0a4f588a75c431890f63c",
+      "reason": "Independent alignment and regularizer index streams."
+    },
+    {
+      "path": "icm-folding/sampling-crossing/PROTOCOL.md",
+      "sha256": "d94273d3cf32c30e73dfec6e07e66bde0ceb8d0e577571afe991217763a4a801",
+      "reason": "Independent alignment and regularizer index streams."
+    },
+    {
+      "path": "icm-folding/loss-source-crossing/PROTOCOL.md",
+      "sha256": "d1b4ce93e708c6541445ded000369fde2c2522f15d1be732e7725476e511ed2d",
+      "reason": "Different loss sources and/or separate loss index streams."
+    },
+    {
+      "path": "icm-folding/occupancy-integral/BIRTH_PROTOCOL.md",
+      "sha256": "1b85de2f6474ba028f3c72e94c819d12b7c2cddf5e9158dadd44960d0058c7a7",
+      "reason": "Optimizer forks of historical fits with separate loss minibatches."
+    },
+    {
+      "path": "icm-folding/occupancy-feature-isolation/PROTOCOL.md",
+      "sha256": "80862e8028ae145486ebeaa91809d001c0ea91f4664054f659aaabbd34779295",
+      "reason": "Separate regularizer-measure and native-alignment observations; its descendant empirical mechanism sweeps are not used."
+    },
+    {
+      "path": "icm-folding/multidim-sigreg/PROTOCOL.md",
+      "sha256": "889d04a157e04f473196cdb7edd6885e5161bd37a1e26f237d1931cc2dcb173c",
+      "reason": "Separate alignment and regularizer index streams; no dimensional outcome counts retained."
+    },
+    {
+      "path": "icm-folding/multistate-sigreg/PROTOCOL.md",
+      "sha256": "23d65eba7765dd45ec9f4f8bb1da80759acc6e206db6bc1216428878e0c6a24b",
+      "reason": "Separate alignment and regularizer index streams; no dimensional outcome counts retained."
+    },
+    {
+      "path": "icm-folding/fold-downstream/PROTOCOL.md",
+      "sha256": "816b56b924891c9c80863ff9b2f820e732864427bd239531a35a23589d8d30a2",
+      "reason": "Evaluates encoders trained in the excluded separate-batch crossing; no outcome counts used."
+    },
+    {
+      "path": "icm-folding/mlp-gradient-study/output/MINING.md",
+      "sha256": "fc3a437ca3f261036f65f2dd3ebc93047ece9f12cf458db6a3ef66202251decd",
+      "reason": "Global auxiliary mining introduces additional encoder observation exposure not consumed by SIGReg; conservatively excluded."
+    }
+  ],
+  "code_audit": [
+    {
+      "path": "icm-folding/mlp-gradient-study/run.py",
+      "sha256": "f67746ab79923109728e08c4294eac0323b01ecd5c07fcc044b7b34a386265f2"
+    },
+    {
+      "path": "icm-folding/raw-embedding-infonce/run.py",
+      "sha256": "7771529b04b45e9fc2f0d7b479a81f6d306961e151dfac05da87890ae36c2d65"
+    },
+    {
+      "path": "icm-folding/scalar-area-infonce/run.py",
+      "sha256": "ad4b065b215060debaad656861438f848d052fe04b268438d0203b49a4480d2a"
+    },
+    {
+      "path": "icm-folding/scalar-area-comparison/run.py",
+      "sha256": "7a23ba9543a9847d92130efd9af8e2995651842cc62531ac9f1666dcf9aac780"
+    },
+    {
+      "path": "icm-folding/scalar-area-comparison/ablations.py",
+      "sha256": "0f4dd9901cf9dc27009987b64f57a432ccff95623c4c72f920fb99ef9231888b"
+    },
+    {
+      "path": "icm-folding/shared-occupancy-ou/run.py",
+      "sha256": "bd914b4df9800be8c5cbb9c7a9588f964983e3e80835e3ca162d73a5bc5b1b7e"
+    },
+    {
+      "path": "icm-folding/icm-matched-ou/run.py",
+      "sha256": "94b886756f66c64f30774047a8240e06aca31434c83a5dce2204fe89e6dce5b1"
+    },
+    {
+      "path": "icm-folding/occupancy-causal-dwell/run.py",
+      "sha256": "2c1c439304fe430e9876952a4a19d74831e9d1e5cee266df24704fb715a7996a"
+    }
+  ],
+  "external_sources": {
+    "E1": [
+      "Balestriero and LeCun, LeJEPA (2025)",
+      "https://arxiv.org/abs/2511.08544"
+    ],
+    "E2": [
+      "Assran et al., I-JEPA (2023)",
+      "https://arxiv.org/abs/2301.08243"
+    ],
+    "E3": [
+      "Zimmermann et al., Contrastive Learning Inverts the Data Generating Process (2021)",
+      "https://proceedings.mlr.press/v139/zimmermann21a.html"
+    ],
+    "E4": [
+      "Behrmann et al., Invertible Residual Networks (2019)",
+      "https://proceedings.mlr.press/v97/behrmann19a.html"
+    ]
+  },
+  "docx_sha256": "ccbdba73cfd47e8d44a86e80fe3c827417d9445e745dd039a0bd24826c5b04bf",
+  "builder_sha256": "f93aea9f09be6d057b84b9408c3b6eca3f24b1541b7427a984a672182766538e",
+  "content_sha256": "c21c39ba2693fa81aaa0da0aa8e57b69948dc3531f3d97b047e249dcb3deff4e",
+  "authoring_runtime": "Bundled python-docx via load_workspace_dependencies; rendering required before delivery.",
+  "training_rerun": false
+}

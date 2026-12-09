@@ -1,0 +1,584 @@
+{
+  "title": "ICM folding: experiments and open questions",
+  "date": "December 8, 2026",
+  "scope": "Only empirical studies in which alignment and SIGReg receive exactly the same endpoint observations are retained. Independent minibatches from the same dataset do not qualify. Alternative-objective runs with no SIGReg are retained as comparisons. Weighting shared observations is allowed and disclosed. Extra-observation global mining is excluded conservatively. Mathematical statements and proposed work are labelled separately.",
+  "pages": [
+    {
+      "heading": "What the experiments establish",
+      "blocks": [
+        {
+          "p": "We have several conditional ways to reduce final folding, but no general, label-free method that reliably removes an already learned fold in arbitrary observations. Most successes in this review are training from initialization. Ending with an ordered representation is different from preventing every temporary fold, repairing a fixed folded checkpoint, or improving a downstream task."
+        },
+        {
+          "p": "The strongest recent shared-input result is the scalar-area SIGReg intervention: the baseline folds in 15/15 sources; removing only the input tanh or balancing SIGReg’s moments gives 0/15 final folds; removing temporal alignment leaves 15/15. All 15 baseline replays match the earlier weights exactly. These are conditional intervention effects, not a universal causal law. [[S7]]"
+        },
+        {
+          "p": "Other retained successes are alternative objectives, a stronger local transition-conflict penalty, and some changes to the observations jointly supplied to both losses. The same-input stay-pair experiment is an important counterexample to a simple balancing story: spreading the stays increases folding at one stay dose and removes it at another. [[S1]] [[S2]] [[S10]]"
+        },
+        {
+          "h2": "How to read the evidence"
+        },
+        {
+          "bullets": [
+            "A final fold is a measured reversal of the learned scalar code along physical distance. A small derivative or a flat tail alone is not a fold.",
+            "A no-fold count is empirical unless an explicit mathematical certificate is given. Dense spatial grids and saved training times can miss narrow or brief events.",
+            "The sources are mostly reused datasets from one deterministic renderer. Repeated fits and exact replays are checks, not additional independent policies.",
+            "No included experiment establishes a general late repair. The conditional monotonicity constructions discussed later rely on an ordering prior and a different model class."
+          ]
+        },
+        {
+          "h2": "Strict observation scope"
+        },
+        {
+          "p": "This report implements the requested exact-observation rule. Results from separate alignment/SIGReg minibatches are omitted even when both batches came from the same dataset. Earlier EMA, weighting/repair, dataset-crossing, optimizer-fork and dimensional experiment results are therefore not used as empirical evidence here. The source audit records that filtering. Proposed multidimensional work is not presented as completed validation."
+        },
+        {
+          "small": "Prepared December 8, 2026. Latest included completed results: December 6. This synthesis adds no training runs."
+        }
+      ]
+    },
+    {
+      "heading": "Definitions, models and evidence limits",
+      "blocks": [
+        {
+          "h2": "What folds, and what does not"
+        },
+        {
+          "p": "The principal object is a scalar encoder trained after the curiosity-driven actor is frozen. Its code is z = f(x(d)), where d is physical distance and x is the observation. If the code increases in one region and decreases in another, it reverses order and distinct distances can share a code. An encoder that decreases everywhere can still preserve order. The later scalar encoder is separate from the actor’s earlier curiosity-feature encoder."
+        },
+        {
+          "p": "Most retained final checks reload weights and evaluate automatic derivatives on 20,001 float64 points over d in [1,16]. A material fold has backward variation greater than 0.001 of total variation in the later comparison protocols. Backward variation is the smaller of total upward and downward code travel, divided by their sum. Earlier and later studies are reported under their own diagnostic definitions. [[S1]] [[S6]] [[S7]]"
+        },
+        {
+          "p": "The area comparisons separately flag constant-code collapse at grid standard deviation at most 1e−5. Their successful final arms remain nonconstant. A global standard deviation does not, however, ensure adequate resolution in every region. Also distinguish the full evaluation interval from distances actually represented in each training source."
+        },
+        {
+          "h2": "The two observation models"
+        },
+        {
+          "p": "The coordinate setup observes three projected triangle vertices, a six-value vector scaling as inverse distance. Its typical encoder is 6 → 48 → 48 → 1, with tanh hidden layers and input tanh(4x). The area setup first reduces those coordinates to one projected-area observation, A = A0/d², then uses a 1 → 48 → 48 → 1 encoder with input tanh(4A). The networks receive observations; physical distance is reserved for simulation, evaluation, or explicitly disclosed diagnostic weighting. [[S1]] [[S5]]"
+        },
+        {
+          "p": "The area is ordered in distance only because triangle shape and size are fixed. Changing object size or pose independently can make the same area compatible with different distances. That is observational ambiguity, which an encoder cannot solve from area alone."
+        },
+        {
+          "h2": "Comparisons that must remain separate"
+        },
+        {
+          "p": "Coordinate and area studies change input dimensionality, initialization shape, batch use and sometimes loss scaling. The coordinate-to-area increase in SIGReg folds is not an isolated causal test of area. Likewise, objective comparisons change complete loss recipes; InfoNCE may add a critic and use a different candidate count. Do not interpret numerical loss values or differently whitened prediction errors as a common performance scale. [[S4]] [[S6]]"
+        },
+        {
+          "p": "The exact-observation rule applies within each training arm. Different arms may deliberately receive different whole trajectories, provided both losses in an arm receive the same observations. Weighted moments retain the observations while changing their contribution to SIGReg; that distinction is explicit in the occupancy experiments below."
+        }
+      ]
+    },
+    {
+      "heading": "Shared-batch objective and local-gradient tests",
+      "blocks": [
+        {
+          "p": "The original-MLP alternative-objective study evaluates the encoder once on a batch of current and successor observations. Alignment and SIGReg use that same output tensor. The baseline and local transition-conflict conditions therefore qualify. The extra-observation global-mining follow-ups do not enter this strict review. [[S1]] [[S2]]"
+        },
+        {
+          "h2": "Alternative objectives from initialization"
+        },
+        {
+          "table": {
+            "headers": [
+              "Objective",
+              "Historical sources",
+              "Five follow-up sources"
+            ],
+            "widths": [
+              2.8,
+              1.7,
+              2.0
+            ],
+            "rows": [
+              [
+                "SIGReg plus temporal alignment",
+                "5/10 final folds",
+                "2/5 final folds"
+              ],
+              [
+                "Scalar VICReg",
+                "0/10",
+                "1/5 tiny; 0 material"
+              ],
+              [
+                "Temporal distance-score InfoNCE",
+                "0/10",
+                "0/5"
+              ],
+              [
+                "Gaussian quantile matching plus alignment",
+                "9/10",
+                "5/5"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "The five follow-up policy sources were newly collected for this stage with fixed main hyperparameters. Later studies reuse them; they are not fresh validation a second time. Scalar VICReg has no off-diagonal covariance term. Temporal InfoNCE uses a scalar distance score, not one-dimensional cosine similarity. These are controlled toy adaptations rather than full image-method replications. [[S1]] [[S3]]"
+        },
+        {
+          "h2": "Local transition-conflict gradients"
+        },
+        {
+          "p": "The local penalty examines transitions in the same batch with the same action. When nearby codes lead to substantially different observed successors, it encourages a code gap. It uses observations and actions rather than a physical ordering label. At coefficient 1, SIGReg remains folded in 5/10. Raising the local coefficient to 100 gives 4/10 strict turns, of which 3/10 are material. It reduces some failures but leaves substantial counterexamples. [[S2]]"
+        },
+        {
+          "p": "At coefficient 1, adding this local gradient leaves VICReg and temporal InfoNCE at 0/10 folds and Gaussian quantile matching at 9/10. The held-out prediction changes are generally much smaller than the differences between objective recipes. A stronger auxiliary term is therefore a partial empirical strategy, not an established injectivity constraint or a demonstrated continuation repair. [[S1]]"
+        },
+        {
+          "h2": "What these comparisons say"
+        },
+        {
+          "p": "Replacing SIGReg by the tested VICReg or InfoNCE recipes reduces final folding in these sources. Replacing one Gaussian-shaping loss by another does not automatically help: quantile matching also folds frequently. Differences in coefficients, pairing and computation prevent attributing the whole contrast uniquely to one property of the objective."
+        }
+      ]
+    },
+    {
+      "heading": "Own-observation InfoNCE: coordinates and area",
+      "blocks": [
+        {
+          "h2": "The specified positive pair"
+        },
+        {
+          "p": "These experiments pair an observation with its own code: (x, f(x)). Other observations in the same candidate batch are negatives. Temporal succession does not define the positive pair. Each update uses 256 endpoint objects and 255 negative candidates per code. There is no additional alignment, SIGReg, EMA or reconstruction-MSE term. [[S4]] [[S5]]"
+        },
+        {
+          "p": "InfoNCE is the cross-entropy loss; the learned critic is an extra scoring choice. A 1 → 48 → 48 → 6 network maps the scalar code into standardized coordinate units in the coordinate study. Its negative squared distance to each candidate observation gives the score. In the area study the critic ends in one output instead of six. Encoder and critic train jointly, and the critic is discarded for representation evaluation."
+        },
+        {
+          "table": {
+            "headers": [
+              "Experiment",
+              "Detected final folds",
+              "Qualification"
+            ],
+            "widths": [
+              2.5,
+              1.45,
+              2.55
+            ],
+            "rows": [
+              [
+                "Raw coordinates / own code, Nov 18",
+                "0/10 and 0/5",
+                "Historical and reused follow-up sources; restricted learned critic."
+              ],
+              [
+                "Scalar area / own code, Nov 19",
+                "0/15",
+                "One area input, scalar code and scalar critic output."
+              ],
+              [
+                "Area-only matched comparison, Dec 6",
+                "InfoNCE 0/15",
+                "All 15 encoder/critic pairs replay the earlier area runs exactly."
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Final outputs were nonconstant. The coordinate own-code method had lower native held-out next-observation MSE than the earlier temporal method on these sources, but coverage-stress results were mixed. Its critic, candidate count, score units and compute differ, so this is descriptive rather than a matched-compute causal ranking. Area prediction errors target a different variable and should not be compared directly with six-coordinate prediction errors. [[S4]] [[S5]]"
+        },
+        {
+          "h2": "What InfoNCE does not guarantee"
+        },
+        {
+          "p": "Two distinct observations with an identical code produce identical candidate-score rows, making their joint identification harder. That supplies pressure against some collisions. It does not impose a derivative-sign constraint over the entire physical interval, and finite training cannot certify all unsampled states. Duplicate observations also create ambiguous negatives; stochasticity and nuisance variation may change which distinctions the loss preserves."
+        },
+        {
+          "p": "The Nov 19 convergence replay reproduced all 15 coordinate encoders, critics and downstream decoders exactly. It also showed that the critic is not a calibrated reconstructor: error can drift perpendicular to the one-dimensional observation line without materially changing candidate probabilities. The scalar-area critic removes those extra output directions, but is still contrastively trained rather than reconstruction-trained. [[S4a]]"
+        }
+      ]
+    },
+    {
+      "heading": "Area-only comparison and three SIGReg tests",
+      "blocks": [
+        {
+          "p": "The Dec 6 comparison newly trains InfoNCE, SIGReg and scalar VICReg on 15 area-only sources with matched initial encoder parameters, endpoint batches and 4,000-update Adam schedules. SIGReg folds in 15/15, while InfoNCE and VICReg each have 0/15 final folds. All three use the same scalar encoder capacity; the objective recipes and InfoNCE critic still differ. [[S6]]"
+        },
+        {
+          "p": "The subsequent 60-fit study reruns the 15 SIGReg controls and changes one ingredient at a time. Every baseline replay is bit-for-bit identical to the previous SIGReg weights. All 60 final curves and physical-distance derivatives pass independent analytic-area reload checks. [[S7]]"
+        },
+        {
+          "table": {
+            "headers": [
+              "Arm",
+              "Final folds",
+              "Post-initial sampled folds"
+            ],
+            "widths": [
+              3.4,
+              1.3,
+              1.8
+            ],
+            "rows": [
+              [
+                "Baseline SIGReg",
+                "15/15",
+                "15/15"
+              ],
+              [
+                "Remove input tanh: tanh(4A) → 4A",
+                "0/15",
+                "13/15"
+              ],
+              [
+                "Balance SIGReg’s moments",
+                "0/15",
+                "0/15"
+              ],
+              [
+                "Remove temporal alignment",
+                "15/15",
+                "15/15"
+              ]
+            ]
+          }
+        },
+        {
+          "h2": "Precisely what changed"
+        },
+        {
+          "p": "Removing input tanh preserves gain 4, hidden-layer tanh activations and initial parameters. It changes the initial function: 10/15 raw-input models begin folded, compared with 3/15 controls. Five initially ordered raw-input models also acquire sampled transient folds. All raw-input runs are ordered at saved checks from update 1,600 onward; this is final resolution, not prevention of every fold."
+        },
+        {
+          "p": "Balanced moments assign inverse-frequency weights across 32 occupied log-area bins. SIGReg compares weighted global sine/cosine averages with its original Gaussian targets. Alignment pairs, the shared output tensor, coefficient 0.1 and batch multiplier 256 stay fixed. No empty bin is filled. Actual within-batch normalization only approximates equal bin mass; mean histogram TV is 0.0213. The three initial folds clear by update 100, with no later saved turns."
+        },
+        {
+          "p": "Removing alignment retains 0.1 × ordinary SIGReg, without rescaling the remaining loss. All 15 final folds remain material. Thus alignment is not necessary in this area-only setting. Both the input map and the regularizer measure affect the outcome, but these tests do not separate initial code geometry from later parameter-response effects or establish downstream benefit."
+        }
+      ]
+    },
+    {
+      "heading": "Changing the data supplied jointly to both losses",
+      "blocks": [
+        {
+          "h2": "Shared-input passive OU trajectories, Nov 16"
+        },
+        {
+          "p": "A transformed stationary OU process generates whole temporal trajectories with uniform-log, bimodal or trimodal occupancy. Alignment and ordinary SIGReg receive exactly the same encoded endpoints. Across three sources and two time steps, all 18 fits end without detected folds; output variation remains nonzero. This is an ordered outcome under a different complete data generator, not a late repair or an occupancy-only causal contrast. [[S8]]"
+        },
+        {
+          "p": "Changing target occupancy also changes transition geometry. Many generated steps exceed the original actor’s action bound, and stationary initialization uses privileged simulator coordinates. These limitations matter for transfer to an acting system."
+        },
+        {
+          "h2": "OU matched to native ICM occupancy, Nov 16"
+        },
+        {
+          "p": "A second shared-input generator maps OU percentiles to actual source observations, targeting each ICM source’s empirical endpoint marginal. In four diagnostic sources, native shared-input controls fold in 2/4, small-step OU in 2/4, and larger-step OU in 3/4. Matching the marginal therefore does not eliminate folding. The population marginal is matched by construction, but finite rollouts are correlated and approximate it. Temporal dynamics and action bounds are not matched. [[S9]]"
+        },
+        {
+          "h2": "Stay-pair allocation with invariant alignment, Nov 17"
+        },
+        {
+          "p": "This study adds identical-observation pairs (s,s). Both losses consume the same endpoints, but each stay contributes exactly zero alignment value and gradient. Redistributing the stays therefore changes SIGReg’s measure while preserving the alignment function within a fixed stay fraction. Forty fits and 60 same-state forks verify that cancellation. [[S10]]"
+        },
+        {
+          "table": {
+            "headers": [
+              "Stay fraction",
+              "Native allocation",
+              "Spread over occupied log bins"
+            ],
+            "widths": [
+              1.4,
+              2.0,
+              3.1
+            ],
+            "rows": [
+              [
+                "50% stays",
+                "5/10 final folds",
+                "9/10 final folds"
+              ],
+              [
+                "75% stays",
+                "5/10 final folds",
+                "0/10 final folds"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "This is the cleanest retained warning against ‘balancing always helps.’ Allocation has a causal effect within each row, but the direction depends on stay dose. Comparing the two rows also changes effective alignment strength, so it does not isolate an occupancy-only dose effect. Stay allocation and weighted moments are related measure interventions, not identical algorithms."
+        }
+      ]
+    },
+    {
+      "heading": "Strategies that reduced at least some folding",
+      "blocks": [
+        {
+          "p": "The following is a strategy scorecard for the retained exact-observation evidence. It distinguishes conditional success from an established general repair."
+        },
+        {
+          "table": {
+            "headers": [
+              "Strategy",
+              "Retained result",
+              "What it establishes"
+            ],
+            "widths": [
+              2.05,
+              2.05,
+              2.4
+            ],
+            "rows": [
+              [
+                "Use tested VICReg or InfoNCE recipes",
+                "0/10 historical final folds; VICReg has one tiny follow-up turn. Area: 0/15 each.",
+                "Successful final representations in these toy recipes; no universal guarantee. S1, S3, S6."
+              ],
+              [
+                "Strengthen local successor-conflict penalty",
+                "SIGReg: 5/10 → 4/10 strict turns, 3 material.",
+                "Partial reduction from initialization; substantial failures remain. S2."
+              ],
+              [
+                "Remove area input tanh",
+                "15/15 → 0/15 final folds; temporary turns remain.",
+                "Input-map intervention changes the final branch, not all-time fold prevention. S7."
+              ],
+              [
+                "Balance area SIGReg moments",
+                "15/15 → 0/15 final folds; no post-initial sampled turns.",
+                "Conditional weighting success with shared observations and native alignment. S7."
+              ],
+              [
+                "Redistribute shared stay observations",
+                "At 75% stays: 5/10 → 0/10. At 50%: 5/10 → 9/10.",
+                "Occupancy allocation matters; balancing is not uniformly beneficial. S10."
+              ],
+              [
+                "Train on shared-input multimodal OU",
+                "0/18 final folds.",
+                "Ordered passive-generator examples, not a validated ICM-policy repair. S8."
+              ]
+            ]
+          }
+        },
+        {
+          "h2": "Changes that did not solve the problem"
+        },
+        {
+          "p": "Removing area alignment leaves all 15 folds. Local collision gradients at coefficient 1 leave the historical SIGReg fold count unchanged. Gaussian quantile matching folds frequently. Matching an OU marginal to ICM does not remove the native failures. These counterexamples prevent treating a single training ingredient as sufficient to explain or eliminate every fold. [[S1]] [[S7]] [[S9]]"
+        },
+        {
+          "p": "Do not sum these counts as independent successes. The tables reuse source datasets, and the area comparisons deliberately include exact replays. None of the retained strategy tests establishes reliable continuation repair of an already-folded checkpoint."
+        }
+      ]
+    },
+    {
+      "heading": "Why folds may develop: evidence and hypotheses",
+      "blocks": [
+        {
+          "h2": "1. Distribution matching does not enforce order"
+        },
+        {
+          "p": "Mathematically, SIGReg’s batch statistic depends on the multiset of output codes, not which physical observation receives each code. Permuting the codes leaves the statistic unchanged. A Gaussian-looking marginal therefore does not certify an injective distance representation. An ideal monotone quantile map can Gaussianize a sufficiently regular continuous distribution; folding is not mathematically required by Gaussianization itself. Finite empirical atoms add a separate limitation. [[S11]] [[S12]]"
+        },
+        {
+          "p": "Hypothesis: Gaussian-shaping pressure, transmitted through a finite shared network, sometimes finds an order-reversing trajectory. The retained objective comparisons are consistent with this, but change loss weights and other recipe details. They do not isolate Gaussian shaping alone as a universal cause."
+        },
+        {
+          "h2": "2. Input geometry changes the available training path"
+        },
+        {
+          "p": "The input tanh is itself monotone; it does not directly fold area or distance. Its composition with learned hidden layers can change how observations share parameter sensitivities. Removing it eliminates final area folds, yet transient folds still occur. Hypothesis: the initial code geometry and the network’s later response jointly select persistent folding. The intervention changes both, so it does not identify which is decisive. [[S7]]"
+        },
+        {
+          "h2": "3. Sampling changes the distributional forces"
+        },
+        {
+          "p": "Balanced moments and stay allocation change folding while preserving alignment pairs or its exact function. The regularizer’s observation measure is therefore causally relevant in those conditions. However, the stay experiment reverses the direction of the effect across doses. ‘More concentration always causes more folding’ and ‘balancing always fixes it’ are not supported. The specific responsible feature of an arbitrary new distribution remains unresolved. [[S7]] [[S10]]"
+        },
+        {
+          "h2": "4. Alignment and optimizer history are different questions"
+        },
+        {
+          "p": "Alignment is not necessary for the area folds, although it could affect timing or geometry in other settings. Adam’s accumulated state can in principle make an actual parameter step differ from the current gradient’s direction. The analytic fold-development framework includes that state, shared parameter sensitivities and a finite-step remainder. The older empirical optimizer-fork studies fail this report’s observation rule, so they are not evidence here for a particular trigger. [[S7]] [[S12]]"
+        },
+        {
+          "p": "No retained result supplies a reliable scalar statistic that predicts every fold before training. Claims that one saturation threshold, one density peak, one layer, or a simple ‘stretch versus bend race’ universally explains the behavior would exceed this evidence."
+        }
+      ]
+    },
+    {
+      "heading": "What remains unresolved",
+      "blocks": [
+        {
+          "h2": "Reliable late repair"
+        },
+        {
+          "p": "The retained successes train from initialization or clear turns along a new training path. They do not establish reliable repair of an arbitrary folded checkpoint while preserving information and improving downstream performance. A repair test needs a common folded starting checkpoint and a controlled optimizer state; restarting the encoder is a different task."
+        },
+        {
+          "h2": "Generalization and observability"
+        },
+        {
+          "p": "The area successes use a fixed-shape, noiseless observation with one underlying degree of freedom. We need fresh policies and renderers, changing shape and size, noise, nuisance variables, stochasticity and partial observability. When distinct task states produce the same observation, a single-frame encoder cannot recover the missing distinction; history, actions or a belief state may be required."
+        },
+        {
+          "h2": "Resolution and usefulness after unfolding"
+        },
+        {
+          "p": "A monotone code can severely compress a region. Matched prediction, readout and planning evaluations must distinguish recovered order from scale, conditioning and coverage changes. The area intervention study did not train a downstream decoder; its final no-fold count is not a performance claim. [[S7]]"
+        },
+        {
+          "h2": "An observation-only occupancy correction"
+        },
+        {
+          "p": "Equal log-area bins exploit an unusually simple observable. Pixel-volume, latent-volume and action-reachable-volume density are different notions of occupancy. A local observation-only move-metric protocol exists, but only preflight checks and an attempted run were found, not completed outcome tables. A shared-observation version is needed before its outcomes could enter this review. [[S13]]"
+        },
+        {
+          "h2": "Guarantees with explicit assumptions"
+        },
+        {
+          "p": "A derivative bounded away from zero over a known scalar interval guarantees strict ordering. Positive-slope or projected monotone splines can enforce this with a known ordered observation coordinate. That conditional theorem is not a general image solution. The empirical spline fits used separate loss minibatches and are excluded; no aggregate success counts are repeated. [[S11]]"
+        },
+        {
+          "p": "The unchanged-MLP framework requires certified slope and finite-step remainder bounds. Current dense grids do not provide those validated bounds. Ordered probes, nonzero variance and InfoNCE do not substitute for an interval-wide certificate. [[S12]]"
+        }
+      ]
+    },
+    {
+      "heading": "Extending the tests to more dimensions",
+      "blocks": [
+        {
+          "p": "State dimension and code dimension must be varied separately. A one-dimensional state embedded in a wide code tests a curve with room to avoid itself; it is not a test of representing a genuinely multidimensional state. Existing dimensional fits used separate alignment/SIGReg minibatches and are outside this report’s empirical scope. The design below is proposed, not completed."
+        },
+        {
+          "h2": "A matched-observation factorial"
+        },
+        {
+          "table": {
+            "headers": [
+              "Factor",
+              "Proposed levels",
+              "Why vary it"
+            ],
+            "widths": [
+              1.45,
+              2.4,
+              2.65
+            ],
+            "rows": [
+              [
+                "Physical state",
+                "Depth; depth plus lateral position; then position, pose and velocity.",
+                "Separate intrinsic state complexity from a wider output layer."
+              ],
+              [
+                "Code width",
+                "1, 2, 4, 8, 16; expand only as the state warrants.",
+                "Test capacity, compression and effective rank rather than width alone."
+              ],
+              [
+                "Occupancy",
+                "Balanced and skewed along one or several state axes.",
+                "Measure sensitivity to which task-relevant regions are underrepresented."
+              ],
+              [
+                "Objective",
+                "SIGReg, scalar/vector VICReg, temporal InfoNCE and own-observation InfoNCE.",
+                "Retain shared views within each arm; match budgets and disclose extra critics."
+              ],
+              [
+                "Observation map",
+                "Coordinates, area plus disambiguating measurements, rendered pixels.",
+                "Separate observation ambiguity from representation-induced aliasing."
+              ]
+            ]
+          }
+        },
+        {
+          "h2": "Diagnostics beyond a scalar derivative sign"
+        },
+        {
+          "p": "In multiple dimensions, a changing coordinate slope or a bent embedding does not by itself establish aliasing. Measure whether physically or behaviorally distinct states become closer than local neighbours, test action-conditioned future distinctions, and report neighbourhood preservation across occupancy strata. Ground truth can define evaluation pairs in simulation without entering the training loss."
+        },
+        {
+          "p": "Also track local Jacobian singular values, effective rank and displacement per action. These distinguish rank loss and severe compression from well-resolved embeddings. A locally full-rank Jacobian does not rule out distant parts of the state manifold overlapping globally. Conversely, global pixel-level injectivity may preserve nuisance information that the task should discard."
+        },
+        {
+          "p": "Keep the observation rule auditable: one recorded endpoint/view batch per update, with all active alignment and regularizer terms consuming those exact observations. Share source splits, random index plans and initial trunks where dimensions permit. Report changes to head initialization and compute rather than claiming identical networks across dimensions."
+        }
+      ]
+    },
+    {
+      "heading": "Moving beyond the toy renderer",
+      "blocks": [
+        {
+          "h2": "A staged extension, with explicit success criteria"
+        },
+        {
+          "p": "First, replicate the shared-input area results on independently collected policies and fresh encoder seeds, then test continuation from every predeclared folded checkpoint. Keep baseline and intervention losses, budgets and support comparable. Success should require reduced task-relevant aliasing and preserved regional resolution, not just zero final turns."
+        },
+        {
+          "p": "Second, introduce controlled rendering nuisances: independently vary object size, pose, texture, illumination, clutter, occlusion and sensor noise. Use a small CNN before moving to a transformer. Fix which state distinctions the task needs to retain and which nuisances should be invariant. A scalar area alone will cease to identify distance when object size varies; that expected ambiguity must not be scored as a representation failure."
+        },
+        {
+          "p": "Third, use an action-conditioned physics environment with several state dimensions and bounded controls. Train complete predictive models, rather than assuming a pairwise scalar alignment model represents a full JEPA. Measure held-out next-observation or task-state prediction, multi-step rollout calibration, planning success and error, and performance in rarely visited regions. Keep trainable interventions separate from oracle controls. [[E1]] [[E2]]"
+        },
+        {
+          "h2": "Candidate methods, not established fixes"
+        },
+        {
+          "p": "Observation-only move-metric weighting is one candidate: count neighbours in units of typical local transition displacement, cap extreme weights and monitor effective sample size. Use a fixed or cross-fitted reference metric so a folding encoder cannot conceal its own low-density regions. This requires scale and nuisance tests; raw-pixel distances and anisotropic dynamics may make the neighbourhood estimate misleading. [[S13]]"
+        },
+        {
+          "p": "Other candidates include same-batch transition-conflict penalties, action-conditioned multi-step prediction and local/global separation constraints defined on behaviourally distinct pairs. Stochastic successors require distributional or repeated-transition comparisons rather than treating every raw difference as meaningful. Contrastive identifiability results have assumptions about the data-generating process and positive-pair law; they do not certify our finite learned critic. [[E3]]"
+        },
+        {
+          "p": "Invertible or explicitly lower-distance-bounded architectures are useful controlled comparisons. Existing invertible residual constructions provide architectural ideas, but preserving all image information is not the same as recovering task state or handling occlusion. A compressed head can reintroduce collisions after an invertible trunk. [[E4]]"
+        },
+        {
+          "p": "Before declaring a general solution, require independent replication, exact-view audits, frozen-checkpoint repair tests, substantial downstream gains, robustness to nuisance and stochasticity, and transparent failures. The current work supplies conditional successes and testable hypotheses, not that solution."
+        }
+      ]
+    },
+    {
+      "heading": "Source guide and scope audit",
+      "blocks": [
+        {
+          "p": "Internal references link to the archived research repository. Only the specified shared-input rows or analytic material support this review; linked files may contain additional results that are excluded here. Protocols, trainer paths and inclusion decisions are recorded in source-audit.json beside this document."
+        },
+        {
+          "refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S4a",
+            "S5",
+            "S6",
+            "S7",
+            "S8",
+            "S9",
+            "S10",
+            "S11",
+            "S12",
+            "S13"
+          ]
+        },
+        {
+          "h2": "Primary literature for the proposed extensions"
+        },
+        {
+          "refs": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ]
+        },
+        {
+          "small": "These external references supply background and candidate architectures, not evidence that our interventions transfer beyond the toy experiments. No results from a full image JEPA, realistic robot system, or real-world deployment are claimed in this review."
+        }
+      ]
+    }
+  ]
+}

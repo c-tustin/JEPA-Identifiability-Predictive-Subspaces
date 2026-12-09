@@ -1,6 +1,12 @@
 # Merged progress: ICM policy, folding, and repairs
 
-Updated December 6, 2026 from the studies linked in [the index](README.md). Most historical results use previously inspected diagnostic sources, primarily seeds 130–139, rather than a new independent validation cohort. Fold counts from different protocols should be read with their stated grid and support definitions.
+Updated December 8, 2026 from the studies linked in [the index](README.md). Most historical results use previously inspected diagnostic sources, primarily seeds 130–139, rather than a new independent validation cohort. Fold counts from different protocols should be read with their stated grid and support definitions.
+
+## December 8: Scoped experiment review and research extensions
+
+Created [a Word research review](research-review/folding-experiments-review.docx), [authoring source/builder](research-review/README.md), and [source audit](research-review/source-audit.json). The user explicitly requires exactly the same observations for alignment and SIGReg. Empirical separate-minibatch studies are excluded even when the underlying dataset is shared; split-source/distribution studies and extra-observation global mining are also excluded. The review retains shared-input objective/local-gradient comparisons, own-observation InfoNCE, shared-input OU and stay-pair studies, and the area-only comparisons/interventions. Existing dimensional results are not imported under the stricter scope; that section proposes matched-observation extensions.
+
+The document distinguishes final fold reduction, transient-fold resolution, prevention from initialization, late repair, output collapse and conditional monotonicity guarantees. It includes counterexamples (dose-dependent stay allocation and transient turns without input tanh), unresolved mechanisms and repair, observability and coverage limits, an unfinished label-free protocol, and extensions toward multidimensional state and realistic observations. No new training or empirical results are claimed. Native citations link to verified source locations; [verification](research-review/verification.json) records document structure, hashes and page-level QA.
 
 ## December 6: Three one-at-a-time area-only SIGReg interventions (completed)
 

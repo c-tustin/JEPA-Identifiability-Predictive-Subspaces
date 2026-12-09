@@ -48,3 +48,7 @@ Added the matched scalar-area InfoNCE, SIGReg and VICReg comparison, code, fixed
 ## December 6: Three area-only SIGReg interventions
 
 Added 60 new baseline/input-map/regularizer-measure/alignment fits, a fixed protocol, trainer and independent audits, numeric summaries and figures. Checkpoints remain local derived caches and their SHA256s are published. All baseline replays match the earlier area-only SIGReg encoders. Final folds and transient sampled folds are reported separately; no interval-wide no-fold guarantee is claimed.
+
+## December 8: Exact-observation experiment review
+
+Added the 12-page Word review, authoring content and builder, scope/source hash audit and render verification. The user requires exactly the same observations for alignment and SIGReg; separate-minibatch and split-source/distribution empirical studies are excluded. The review distinguishes conditional final fold reduction from transient resolution, late repair and analytic guarantees, and proposes higher-dimensional and realistic-observation extensions. No new training or checkpoint payload is included. A local unfinished protocol is identified as such and is not presented as completed evidence.
