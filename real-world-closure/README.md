@@ -144,3 +144,7 @@ a numerical calibration, not a neural reproduction of the paper.
 ## Nonlinear forecast follow-up — December 6, 2026
 
 The [completed nonlinear-reader and matched-supervision study](nonlinear-readouts/FINDINGS.md) compares all 18 frozen pilot encoders with ridge/MLP readers, random encoders, matched supervised bottlenecks and a full-input MLP. The [protocol](nonlinear-readouts/PROTOCOL.md), [full results](nonlinear-readouts/output-full/RESULTS.md), selected checkpoints and replay audit are versioned with the study. This is exploratory reuse of 2014, not a fresh confirmatory test.
+
+## Proposed mechanism test — December 8, 2026
+
+The [Beijing-derived transition-rewiring design](transition-rewiring/README.md) changes cross-feature predictive information while holding binned exposure and self-transitions fixed. The training-only distribution audit passed; JEPA feature-retention experiments remain unrun pending capacity and objective calibration. See the [protocol and acceptance gates](transition-rewiring/PROTOCOL.md).

@@ -1,0 +1,717 @@
+{
+  "status": "training-only distribution feasibility; no neural runs",
+  "source_sha256": "d79dda8a97ea0aa1a5c95c9f50c9afce127563669c2a7ad9b7c7cf0077a8c61e",
+  "csv_sha256": "4127f868775e31b3956522adc0ec75af8937dde6a3896e8beed3a376c6d27f1c",
+  "horizon_hours": 6,
+  "train_pairs": 24049,
+  "pollution_bin_cuts": [
+    28.0,
+    73.0,
+    139.0
+  ],
+  "candidates": {
+    "dewpoint": {
+      "weather_bin_cuts": [
+        -11.0,
+        2.0,
+        15.0
+      ],
+      "empirical": {
+        "pollution_self_mi": 0.5274434075792529,
+        "weather_self_mi": 1.280160865302988,
+        "joint_predictive_mi": 1.7815929395664405,
+        "weather_to_pollution_given_current_pollution": 0.018911717635669234,
+        "weather_to_pollution_given_current_pollution_and_future_weather": 0.04764376938923398,
+        "pollution_to_weather_given_current_weather": 0.014012699493438419,
+        "current_joint_entropy": 3.8564419988943923
+      },
+      "orientations": {
+        "aligned": [
+          {
+            "q": 0.0,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792525,
+            "weather_self_mi": 1.280160865302988,
+            "joint_predictive_mi": 1.7339491701772065,
+            "weather_to_pollution_given_current_pollution": 0.03416785093647867,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.0,
+            "pollution_to_weather_given_current_weather": 0.014012699493438419,
+            "current_joint_entropy": 3.8564419988943923
+          },
+          {
+            "q": 0.25,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792525,
+            "weather_self_mi": 1.280160865302988,
+            "joint_predictive_mi": 1.7599082440609788,
+            "weather_to_pollution_given_current_pollution": 0.05407903900443678,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.025959073883772277,
+            "pollution_to_weather_given_current_weather": 0.014012699493438419,
+            "current_joint_entropy": 3.8564419988943923
+          },
+          {
+            "q": 0.5,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792525,
+            "weather_self_mi": 1.280160865302988,
+            "joint_predictive_mi": 1.8261174515106475,
+            "weather_to_pollution_given_current_pollution": 0.08259318534463578,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.09216828133344102,
+            "pollution_to_weather_given_current_weather": 0.014012699493438419,
+            "current_joint_entropy": 3.8564419988943923
+          },
+          {
+            "q": 0.75,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792525,
+            "weather_self_mi": 1.280160865302988,
+            "joint_predictive_mi": 1.9342381676807543,
+            "weather_to_pollution_given_current_pollution": 0.12148169763470396,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.2002889975035469,
+            "pollution_to_weather_given_current_weather": 0.014012699493438419,
+            "current_joint_entropy": 3.8564419988943923
+          },
+          {
+            "q": 1.0,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792525,
+            "weather_self_mi": 1.280160865302988,
+            "joint_predictive_mi": 2.1247531252012317,
+            "weather_to_pollution_given_current_pollution": 0.18007693562964722,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.3908039550240252,
+            "pollution_to_weather_given_current_weather": 0.014012699493438419,
+            "current_joint_entropy": 3.8564419988943923
+          }
+        ],
+        "reversed": [
+          {
+            "q": 0.0,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792525,
+            "weather_self_mi": 1.280160865302988,
+            "joint_predictive_mi": 1.7339491701772065,
+            "weather_to_pollution_given_current_pollution": 0.03416785093647867,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.0,
+            "pollution_to_weather_given_current_weather": 0.014012699493438419,
+            "current_joint_entropy": 3.8564419988943923
+          },
+          {
+            "q": 0.25,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792525,
+            "weather_self_mi": 1.280160865302988,
+            "joint_predictive_mi": 1.7538968142732578,
+            "weather_to_pollution_given_current_pollution": 0.023076658363964775,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.01994764409605132,
+            "pollution_to_weather_given_current_weather": 0.014012699493438419,
+            "current_joint_entropy": 3.8564419988943923
+          },
+          {
+            "q": 0.5,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792529,
+            "weather_self_mi": 1.280160865302988,
+            "joint_predictive_mi": 1.808109843748233,
+            "weather_to_pollution_given_current_pollution": 0.018367743545466553,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.07416067357102651,
+            "pollution_to_weather_given_current_weather": 0.014012699493438419,
+            "current_joint_entropy": 3.8564419988943923
+          },
+          {
+            "q": 0.75,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792525,
+            "weather_self_mi": 1.280160865302988,
+            "joint_predictive_mi": 1.8998719815006977,
+            "weather_to_pollution_given_current_pollution": 0.020606917037834904,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.1659228113234903,
+            "pollution_to_weather_given_current_weather": 0.014012699493438419,
+            "current_joint_entropy": 3.8564419988943923
+          },
+          {
+            "q": 1.0,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792529,
+            "weather_self_mi": 1.280160865302988,
+            "joint_predictive_mi": 2.0675316997039586,
+            "weather_to_pollution_given_current_pollution": 0.03388435337994977,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.33358252952675205,
+            "pollution_to_weather_given_current_weather": 0.014012699493438419,
+            "current_joint_entropy": 3.8564419988943923
+          }
+        ]
+      }
+    },
+    "temperature": {
+      "weather_bin_cuts": [
+        1.0,
+        13.0,
+        23.0
+      ],
+      "empirical": {
+        "pollution_self_mi": 0.5274434075792538,
+        "weather_self_mi": 0.8761406226705204,
+        "joint_predictive_mi": 1.44317518750392,
+        "weather_to_pollution_given_current_pollution": 0.01868526569814577,
+        "weather_to_pollution_given_current_pollution_and_future_weather": 0.0295048885984297,
+        "pollution_to_weather_given_current_weather": 0.0194515309675527,
+        "current_joint_entropy": 3.9758943204301938
+      },
+      "orientations": {
+        "aligned": [
+          {
+            "q": 0.0,
+            "max_fixed_margin_error": 6.938893903907228e-18,
+            "pollution_self_mi": 0.5274434075792538,
+            "weather_self_mi": 0.87614062267052,
+            "joint_predictive_mi": 1.4136702989054886,
+            "weather_to_pollution_given_current_pollution": 0.009325705679388285,
+            "weather_to_pollution_given_current_pollution_and_future_weather": -1.7763568394002505e-15,
+            "pollution_to_weather_given_current_weather": 0.019451530967553587,
+            "current_joint_entropy": 3.9758943204301938
+          },
+          {
+            "q": 0.25,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792538,
+            "weather_self_mi": 0.87614062267052,
+            "joint_predictive_mi": 1.4506154291200053,
+            "weather_to_pollution_given_current_pollution": 0.019800976058288455,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.036945130214514954,
+            "pollution_to_weather_given_current_weather": 0.019451530967553587,
+            "current_joint_entropy": 3.9758943204301938
+          },
+          {
+            "q": 0.5,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792538,
+            "weather_self_mi": 0.8761406226705204,
+            "joint_predictive_mi": 1.5560487344465024,
+            "weather_to_pollution_given_current_pollution": 0.050739890370509855,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.14237843554101204,
+            "pollution_to_weather_given_current_weather": 0.0194515309675527,
+            "current_joint_entropy": 3.9758943204301938
+          },
+          {
+            "q": 0.75,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792538,
+            "weather_self_mi": 0.87614062267052,
+            "joint_predictive_mi": 1.739357146652182,
+            "weather_to_pollution_given_current_pollution": 0.10515789888645344,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.32568684774669165,
+            "pollution_to_weather_given_current_weather": 0.019451530967553587,
+            "current_joint_entropy": 3.9758943204301938
+          },
+          {
+            "q": 1.0,
+            "max_fixed_margin_error": 6.938893903907228e-18,
+            "pollution_self_mi": 0.5274434075792538,
+            "weather_self_mi": 0.87614062267052,
+            "joint_predictive_mi": 2.0775220963828955,
+            "weather_to_pollution_given_current_pollution": 0.19946188928051534,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.6638517974774052,
+            "pollution_to_weather_given_current_weather": 0.019451530967554476,
+            "current_joint_entropy": 3.9758943204301938
+          }
+        ],
+        "reversed": [
+          {
+            "q": 0.0,
+            "max_fixed_margin_error": 6.938893903907228e-18,
+            "pollution_self_mi": 0.5274434075792538,
+            "weather_self_mi": 0.87614062267052,
+            "joint_predictive_mi": 1.4136702989054886,
+            "weather_to_pollution_given_current_pollution": 0.009325705679388285,
+            "weather_to_pollution_given_current_pollution_and_future_weather": -1.7763568394002505e-15,
+            "pollution_to_weather_given_current_weather": 0.019451530967553587,
+            "current_joint_entropy": 3.9758943204301938
+          },
+          {
+            "q": 0.25,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792538,
+            "weather_self_mi": 0.87614062267052,
+            "joint_predictive_mi": 1.4461284415763451,
+            "weather_to_pollution_given_current_pollution": 0.018482164718259142,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.03245814267085567,
+            "pollution_to_weather_given_current_weather": 0.019451530967553587,
+            "current_joint_entropy": 3.9758943204301938
+          },
+          {
+            "q": 0.5,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792538,
+            "weather_self_mi": 0.8761406226705204,
+            "joint_predictive_mi": 1.5390123181263444,
+            "weather_to_pollution_given_current_pollution": 0.04714874328615615,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.12534201922085408,
+            "pollution_to_weather_given_current_weather": 0.0194515309675527,
+            "current_joint_entropy": 3.9758943204301938
+          },
+          {
+            "q": 0.75,
+            "max_fixed_margin_error": 1.214306433183765e-17,
+            "pollution_self_mi": 0.5274434075792538,
+            "weather_self_mi": 0.87614062267052,
+            "joint_predictive_mi": 1.7013649715058543,
+            "weather_to_pollution_given_current_pollution": 0.0996816651054413,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.28769467260036397,
+            "pollution_to_weather_given_current_weather": 0.019451530967553587,
+            "current_joint_entropy": 3.9758943204301938
+          },
+          {
+            "q": 1.0,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792538,
+            "weather_self_mi": 0.8761406226705204,
+            "joint_predictive_mi": 2.005916897622744,
+            "weather_to_pollution_given_current_pollution": 0.19701107333844448,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.5922465987172538,
+            "pollution_to_weather_given_current_weather": 0.019451530967553587,
+            "current_joint_entropy": 3.9758943204301938
+          }
+        ]
+      }
+    },
+    "pressure": {
+      "weather_bin_cuts": [
+        1008.0,
+        1016.0,
+        1025.0
+      ],
+      "empirical": {
+        "pollution_self_mi": 0.5274434075792533,
+        "weather_self_mi": 1.267139634988434,
+        "joint_predictive_mi": 1.788587097900793,
+        "weather_to_pollution_given_current_pollution": 0.011087854341368164,
+        "weather_to_pollution_given_current_pollution_and_future_weather": 0.017503350985444754,
+        "pollution_to_weather_given_current_weather": 0.013330305693202149,
+        "current_joint_entropy": 3.9476147353801316
+      },
+      "orientations": {
+        "aligned": [
+          {
+            "q": 0.0,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792525,
+            "weather_self_mi": 1.267139634988434,
+            "joint_predictive_mi": 1.771083746915349,
+            "weather_to_pollution_given_current_pollution": 0.011246455560048219,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 8.881784197001252e-16,
+            "pollution_to_weather_given_current_weather": 0.013330305693202149,
+            "current_joint_entropy": 3.9476147353801316
+          },
+          {
+            "q": 0.25,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792533,
+            "weather_self_mi": 1.2671396349884345,
+            "joint_predictive_mi": 1.7932946396939329,
+            "weather_to_pollution_given_current_pollution": 0.008696693683860168,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.02221089277858468,
+            "pollution_to_weather_given_current_weather": 0.013330305693200373,
+            "current_joint_entropy": 3.9476147353801316
+          },
+          {
+            "q": 0.5,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792538,
+            "weather_self_mi": 1.2671396349884336,
+            "joint_predictive_mi": 1.85198021557785,
+            "weather_to_pollution_given_current_pollution": 0.011648237232715353,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.08089646866250177,
+            "pollution_to_weather_given_current_weather": 0.013330305693202149,
+            "current_joint_entropy": 3.9476147353801316
+          },
+          {
+            "q": 0.75,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792533,
+            "weather_self_mi": 1.2671396349884332,
+            "joint_predictive_mi": 1.9493050537420435,
+            "weather_to_pollution_given_current_pollution": 0.02083994236577169,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.1782213068266918,
+            "pollution_to_weather_given_current_weather": 0.013330305693203925,
+            "current_joint_entropy": 3.9476147353801316
+          },
+          {
+            "q": 1.0,
+            "max_fixed_margin_error": 1.5612511283791264e-17,
+            "pollution_self_mi": 0.5274434075792538,
+            "weather_self_mi": 1.267139634988434,
+            "joint_predictive_mi": 2.123383686128242,
+            "weather_to_pollution_given_current_pollution": 0.04048342896665602,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.35229993921289005,
+            "pollution_to_weather_given_current_weather": 0.013330305693202149,
+            "current_joint_entropy": 3.9476147353801316
+          }
+        ],
+        "reversed": [
+          {
+            "q": 0.0,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792525,
+            "weather_self_mi": 1.267139634988434,
+            "joint_predictive_mi": 1.771083746915349,
+            "weather_to_pollution_given_current_pollution": 0.011246455560048219,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 8.881784197001252e-16,
+            "pollution_to_weather_given_current_weather": 0.013330305693202149,
+            "current_joint_entropy": 3.9476147353801316
+          },
+          {
+            "q": 0.25,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792529,
+            "weather_self_mi": 1.2671396349884336,
+            "joint_predictive_mi": 1.795274580189222,
+            "weather_to_pollution_given_current_pollution": 0.019460419587474576,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.024190833273873835,
+            "pollution_to_weather_given_current_weather": 0.013330305693202149,
+            "current_joint_entropy": 3.9476147353801316
+          },
+          {
+            "q": 0.5,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792538,
+            "weather_self_mi": 1.2671396349884345,
+            "joint_predictive_mi": 1.8591166159634582,
+            "weather_to_pollution_given_current_pollution": 0.03381227386249552,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.08803286904810648,
+            "pollution_to_weather_given_current_weather": 0.013330305693202149,
+            "current_joint_entropy": 3.9476147353801316
+          },
+          {
+            "q": 0.75,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792538,
+            "weather_self_mi": 1.2671396349884336,
+            "joint_predictive_mi": 1.9647262416852689,
+            "weather_to_pollution_given_current_pollution": 0.05524865180533478,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.19364249476991713,
+            "pollution_to_weather_given_current_weather": 0.013330305693203925,
+            "current_joint_entropy": 3.9476147353801316
+          },
+          {
+            "q": 1.0,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792538,
+            "weather_self_mi": 1.2671396349884345,
+            "joint_predictive_mi": 2.1525778311963855,
+            "weather_to_pollution_given_current_pollution": 0.08813841592928995,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.3814940842810328,
+            "pollution_to_weather_given_current_weather": 0.013330305693202149,
+            "current_joint_entropy": 3.9476147353801316
+          }
+        ]
+      }
+    },
+    "cumulative_wind": {
+      "weather_bin_cuts": [
+        1.79,
+        6.26,
+        25.04
+      ],
+      "empirical": {
+        "pollution_self_mi": 0.5274434075792538,
+        "weather_self_mi": 0.1668306133669799,
+        "joint_predictive_mi": 0.6988316900923648,
+        "weather_to_pollution_given_current_pollution": 0.017959657699934795,
+        "weather_to_pollution_given_current_pollution_and_future_weather": 0.0220854193823925,
+        "pollution_to_weather_given_current_weather": 0.019058009800096976,
+        "current_joint_entropy": 3.8799859260797787
+      },
+      "orientations": {
+        "aligned": [
+          {
+            "q": 0.0,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792529,
+            "weather_self_mi": 0.1668306133669799,
+            "joint_predictive_mi": 0.6767462707099741,
+            "weather_to_pollution_given_current_pollution": 0.0062177509227305805,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.0,
+            "pollution_to_weather_given_current_weather": 0.019058009800097864,
+            "current_joint_entropy": 3.8799859260797787
+          },
+          {
+            "q": 0.25,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792533,
+            "weather_self_mi": 0.1668306133669799,
+            "joint_predictive_mi": 0.7179979532539482,
+            "weather_to_pollution_given_current_pollution": 0.018037058759055036,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.04125168254397593,
+            "pollution_to_weather_given_current_weather": 0.019058009800096976,
+            "current_joint_entropy": 3.8799859260797787
+          },
+          {
+            "q": 0.5,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792538,
+            "weather_self_mi": 0.1668306133669808,
+            "joint_predictive_mi": 0.8394767663573406,
+            "weather_to_pollution_given_current_pollution": 0.0854237755167544,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.1627304956473683,
+            "pollution_to_weather_given_current_weather": 0.019058009800096976,
+            "current_joint_entropy": 3.8799859260797787
+          },
+          {
+            "q": 0.75,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792538,
+            "weather_self_mi": 0.1668306133669799,
+            "joint_predictive_mi": 1.0543210700844217,
+            "weather_to_pollution_given_current_pollution": 0.21369731929134517,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.3775747993744485,
+            "pollution_to_weather_given_current_weather": 0.019058009800096976,
+            "current_joint_entropy": 3.879985926079779
+          },
+          {
+            "q": 1.0,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792538,
+            "weather_self_mi": 0.1668306133669799,
+            "joint_predictive_mi": 1.4595469833208483,
+            "weather_to_pollution_given_current_pollution": 0.44907734579687375,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.782800712610876,
+            "pollution_to_weather_given_current_weather": 0.019058009800096976,
+            "current_joint_entropy": 3.8799859260797787
+          }
+        ],
+        "reversed": [
+          {
+            "q": 0.0,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792529,
+            "weather_self_mi": 0.1668306133669799,
+            "joint_predictive_mi": 0.6767462707099741,
+            "weather_to_pollution_given_current_pollution": 0.0062177509227305805,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.0,
+            "pollution_to_weather_given_current_weather": 0.019058009800097864,
+            "current_joint_entropy": 3.8799859260797787
+          },
+          {
+            "q": 0.25,
+            "max_fixed_margin_error": 6.938893903907228e-18,
+            "pollution_self_mi": 0.5274434075792538,
+            "weather_self_mi": 0.1668306133669799,
+            "joint_predictive_mi": 0.7312225486244861,
+            "weather_to_pollution_given_current_pollution": 0.06263089116967357,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.054476277914513815,
+            "pollution_to_weather_given_current_weather": 0.019058009800096976,
+            "current_joint_entropy": 3.8799859260797787
+          },
+          {
+            "q": 0.5,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792538,
+            "weather_self_mi": 0.1668306133669799,
+            "joint_predictive_mi": 0.8819985249438362,
+            "weather_to_pollution_given_current_pollution": 0.1886777866323639,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.20525225423386395,
+            "pollution_to_weather_given_current_weather": 0.019058009800096976,
+            "current_joint_entropy": 3.8799859260797787
+          },
+          {
+            "q": 0.75,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792538,
+            "weather_self_mi": 0.1668306133669799,
+            "joint_predictive_mi": 1.13939943861583,
+            "weather_to_pollution_given_current_pollution": 0.3924700274017292,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.46265316790585764,
+            "pollution_to_weather_given_current_weather": 0.019058009800096976,
+            "current_joint_entropy": 3.8799859260797787
+          },
+          {
+            "q": 1.0,
+            "max_fixed_margin_error": 7.860465750519907e-18,
+            "pollution_self_mi": 0.5274434075792533,
+            "weather_self_mi": 0.1668306133669799,
+            "joint_predictive_mi": 1.608794632919774,
+            "weather_to_pollution_given_current_pollution": 0.7378650545014827,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.9320483622098017,
+            "pollution_to_weather_given_current_weather": 0.019058009800096976,
+            "current_joint_entropy": 3.8799859260797787
+          }
+        ]
+      }
+    },
+    "wind_direction": {
+      "weather_bin_cuts": null,
+      "empirical": {
+        "pollution_self_mi": 0.5274434075792529,
+        "weather_self_mi": 0.16414726476088148,
+        "joint_predictive_mi": 0.7025665210699223,
+        "weather_to_pollution_given_current_pollution": 0.07657656326218554,
+        "weather_to_pollution_given_current_pollution_and_future_weather": 0.04805608232849323,
+        "pollution_to_weather_given_current_weather": 0.017702502857249947,
+        "current_joint_entropy": 3.7252801867215815
+      },
+      "orientations": {
+        "aligned": [
+          {
+            "q": 0.0,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792529,
+            "weather_self_mi": 0.16414726476088148,
+            "joint_predictive_mi": 0.6545104387414282,
+            "weather_to_pollution_given_current_pollution": 0.012618249865255393,
+            "weather_to_pollution_given_current_pollution_and_future_weather": -8.881784197001252e-16,
+            "pollution_to_weather_given_current_weather": 0.017702502857249947,
+            "current_joint_entropy": 3.725280186721581
+          },
+          {
+            "q": 0.25,
+            "max_fixed_margin_error": 2.0816681711721685e-17,
+            "pollution_self_mi": 0.5274434075792529,
+            "weather_self_mi": 0.16414726476088148,
+            "joint_predictive_mi": 0.7033593234533289,
+            "weather_to_pollution_given_current_pollution": 0.07006441204758751,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.04884888471189974,
+            "pollution_to_weather_given_current_weather": 0.017702502857250835,
+            "current_joint_entropy": 3.7252801867215815
+          },
+          {
+            "q": 0.5,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792529,
+            "weather_self_mi": 0.16414726476088148,
+            "joint_predictive_mi": 0.8367959890107635,
+            "weather_to_pollution_given_current_pollution": 0.20044803006737055,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.18228555026933524,
+            "pollution_to_weather_given_current_weather": 0.017702502857250835,
+            "current_joint_entropy": 3.7252801867215815
+          },
+          {
+            "q": 0.75,
+            "max_fixed_margin_error": 1.5612511283791264e-17,
+            "pollution_self_mi": 0.5274434075792529,
+            "weather_self_mi": 0.16414726476088104,
+            "joint_predictive_mi": 1.0620145749061507,
+            "weather_to_pollution_given_current_pollution": 0.41190079698131044,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.4075041361647225,
+            "pollution_to_weather_given_current_weather": 0.017702502857250835,
+            "current_joint_entropy": 3.7252801867215815
+          },
+          {
+            "q": 1.0,
+            "max_fixed_margin_error": 1.9081958235744878e-17,
+            "pollution_self_mi": 0.5274434075792529,
+            "weather_self_mi": 0.16414726476088148,
+            "joint_predictive_mi": 1.467392168250763,
+            "weather_to_pollution_given_current_pollution": 0.776752342268086,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.8128817295093347,
+            "pollution_to_weather_given_current_weather": 0.017702502857249947,
+            "current_joint_entropy": 3.7252801867215815
+          }
+        ],
+        "reversed": [
+          {
+            "q": 0.0,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792529,
+            "weather_self_mi": 0.16414726476088148,
+            "joint_predictive_mi": 0.6545104387414282,
+            "weather_to_pollution_given_current_pollution": 0.012618249865255393,
+            "weather_to_pollution_given_current_pollution_and_future_weather": -8.881784197001252e-16,
+            "pollution_to_weather_given_current_weather": 0.017702502857249947,
+            "current_joint_entropy": 3.725280186721581
+          },
+          {
+            "q": 0.25,
+            "max_fixed_margin_error": 2.0816681711721685e-17,
+            "pollution_self_mi": 0.5274434075792529,
+            "weather_self_mi": 0.16414726476088148,
+            "joint_predictive_mi": 0.7023827227587587,
+            "weather_to_pollution_given_current_pollution": 0.03612389564905527,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.04787228401732957,
+            "pollution_to_weather_given_current_weather": 0.017702502857250835,
+            "current_joint_entropy": 3.7252801867215815
+          },
+          {
+            "q": 0.5,
+            "max_fixed_margin_error": 1.0408340855860843e-17,
+            "pollution_self_mi": 0.5274434075792529,
+            "weather_self_mi": 0.16414726476088104,
+            "joint_predictive_mi": 0.8378404019355159,
+            "weather_to_pollution_given_current_pollution": 0.11942389590002378,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.18332996319408768,
+            "pollution_to_weather_given_current_weather": 0.017702502857250835,
+            "current_joint_entropy": 3.7252801867215815
+          },
+          {
+            "q": 0.75,
+            "max_fixed_margin_error": 1.3877787807814457e-17,
+            "pollution_self_mi": 0.5274434075792529,
+            "weather_self_mi": 0.16414726476088104,
+            "joint_predictive_mi": 1.070738282602428,
+            "weather_to_pollution_given_current_pollution": 0.26848451566886933,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.4162278438609981,
+            "pollution_to_weather_given_current_weather": 0.017702502857250835,
+            "current_joint_entropy": 3.7252801867215815
+          },
+          {
+            "q": 1.0,
+            "max_fixed_margin_error": 1.5612511283791264e-17,
+            "pollution_self_mi": 0.5274434075792529,
+            "weather_self_mi": 0.16414726476088104,
+            "joint_predictive_mi": 1.4944728394207427,
+            "weather_to_pollution_given_current_pollution": 0.5341434910485798,
+            "weather_to_pollution_given_current_pollution_and_future_weather": 0.8399624006793145,
+            "pollution_to_weather_given_current_weather": 0.017702502857249947,
+            "current_joint_entropy": 3.7252801867215815
+          }
+        ]
+      }
+    }
+  },
+  "fixed_competitor": {
+    "temperature_empirical_weight": 0.8243271493821445,
+    "target_pc_information": 1.0609513034960956,
+    "note": "Independent temperature copy; fixed across q. Whole-pair code references, not trained models or SIGReg losses.",
+    "pair_references": [
+      {
+        "q": 0.0,
+        "pw_information": 0.6545104387414282,
+        "pc_information": 1.060951303496096,
+        "wc_information": 0.6976551606777246,
+        "pw_onehot_bayes_mse": 0.8185742506336677,
+        "pc_onehot_bayes_mse": 0.8085798275048046
+      },
+      {
+        "q": 0.25,
+        "pw_information": 0.7033593234533289,
+        "pc_information": 1.060951303496096,
+        "wc_information": 0.6976551606777246,
+        "pw_onehot_bayes_mse": 0.8113076296484532,
+        "pc_onehot_bayes_mse": 0.8085798275048046
+      },
+      {
+        "q": 0.5,
+        "pw_information": 0.8367959890107635,
+        "pc_information": 1.060951303496096,
+        "wc_information": 0.6976551606777246,
+        "pw_onehot_bayes_mse": 0.7942739370577168,
+        "pc_onehot_bayes_mse": 0.8085798275048046
+      },
+      {
+        "q": 0.75,
+        "pw_information": 1.0620145749061507,
+        "pc_information": 1.060951303496096,
+        "wc_information": 0.6976551606777242,
+        "pw_onehot_bayes_mse": 0.7674731728614586,
+        "pc_onehot_bayes_mse": 0.8085798275048046
+      },
+      {
+        "q": 1.0,
+        "pw_information": 1.467392168250763,
+        "pc_information": 1.060951303496096,
+        "wc_information": 0.6976551606777246,
+        "pw_onehot_bayes_mse": 0.7309053370596785,
+        "pc_onehot_bayes_mse": 0.8085798275048046
+      }
+    ]
+  }
+}
